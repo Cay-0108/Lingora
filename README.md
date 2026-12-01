@@ -1,0 +1,2 @@
+# Lingora
+daily-american-english
