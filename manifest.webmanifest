@@ -1,19 +1,12 @@
+
 {
-
   "name": "Lingora - American English",
-
   "short_name": "Lingora",
-
   "start_url": "./",
-
   "display": "standalone",
-
   "background_color": "#f5f7fc",
-
   "theme_color": "#172554",
-
   "description": "Daily American English learning app",
-
   "icons": []
-
 }
+
