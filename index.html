@@ -3,326 +3,674 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b68">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#172B4D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Daily English">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Daily American English</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#202938;font-family:Arial,sans-serif}
-header{background:#173b68;color:white;text-align:center;padding:25px 15px}
-header h1{font-size:24px;margin:0}
-header p{font-size:13px;margin:8px 0 0}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 9px #0000000c}
-h2{font-size:20px;margin:8px 0}
-h3{font-size:17px;margin:8px 0}
-.small{color:#718096;font-size:13px}
-.english{font-size:19px;font-weight:bold;margin:8px 0}
-.chinese{font-size:14px;color:#657084;margin:5px 0 12px}
-.item{border-bottom:1px solid #edf0f4;padding:12px 0}
-.item:last-child{border:0}
-button,select{border:0;border-radius:9px;padding:11px 14px;font-size:14px}
-button{background:#173b68;color:white;margin:4px 3px 4px 0}
-.secondary{background:#e8edf5;color:#173b68}
-input{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:9px;font-size:16px}
-nav{display:flex;gap:8px;margin-bottom:14px}
-nav button{flex:1}
-.progress{height:8px;background:#e7ebf1;border-radius:9px;overflow:hidden}
-.progress div{height:100%;background:#4d83ba;width:0}
-#question{font-size:17px;font-weight:bold}
+:root {
+  --navy:#172B4D;
+  --cream:#F4F3EF;
+  --gold:#E9E2D3;
+  --green:#DCE8E4;
+  --white:#FFFFFF;
+  --text:#263449;
+  --muted:#788393;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:35px;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:32px 22px 28px;
+  border-radius:0 0 25px 25px;
+}
+.brand {
+  font-size:13px;
+  letter-spacing:2px;
+  opacity:.85;
+  font-weight:600;
+}
+header h1 {
+  font-size:27px;
+  line-height:1.2;
+  margin:19px 0 8px;
+}
+header p {
+  margin:0;
+  color:#D9E0EA;
+  font-size:14px;
+}
+.dayline {
+  display:flex;
+  justify-content:space-between;
+  margin-top:25px;
+  font-size:13px;
+}
+.progress {
+  height:6px;
+  background:#52627A;
+  border-radius:10px;
+  margin-top:10px;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  background:#E9E2D3;
+  width:0%;
+}
+main {
+  max-width:650px;
+  margin:auto;
+  padding:18px 15px;
+}
+.card {
+  background:white;
+  border-radius:18px;
+  padding:20px 17px;
+  margin:15px 0;
+  box-shadow:0 4px 16px rgba(23,43,77,.055);
+}
+.section-title {
+  color:var(--navy);
+  font-size:16px;
+  font-weight:750;
+  letter-spacing:.5px;
+  margin-bottom:5px;
+}
+.sub {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:17px;
+}
+.expression {
+  padding:14px 0;
+  border-bottom:1px solid #EEF0F2;
+}
+.expression:last-child {border:0}
+.expression-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.english {
+  font-size:16px;
+  font-weight:650;
+  line-height:1.4;
+}
+.chinese {
+  color:#7D8794;
+  font-size:13px;
+  margin-top:5px;
+}
+.listen {
+  border:0;
+  border-radius:20px;
+  background:var(--gold);
+  color:var(--navy);
+  padding:9px 13px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+button {cursor:pointer}
+.dialogue {
+  background:#F7F8FA;
+  border-radius:13px;
+  padding:13px;
+  margin:10px 0;
+}
+.dialogue .speaker {
+  font-size:11px;
+  color:#8A95A3;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.dialogue .line {
+  font-size:15px;
+  line-height:1.5;
+  font-weight:550;
+}
+.dialogue .translation {
+  font-size:12px;
+  color:#89929D;
+  margin-top:4px;
+}
+.dialogue-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.primary {
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:12px 17px;
+  border-radius:22px;
+  font-size:13px;
+  font-weight:650;
+}
+.secondary {
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:12px 17px;
+  border-radius:22px;
+  font-size:13px;
+  font-weight:650;
+}
+.sound-card {
+  background:var(--green);
+  border-radius:18px;
+  padding:20px 17px;
+  margin:15px 0;
+}
+.sound-card .section-title {color:var(--navy)}
+.sound-card p {
+  color:#526B68;
+  font-size:13px;
+}
+.voice-select {
+  width:100%;
+  border:1px solid #CAD8D3;
+  background:white;
+  border-radius:12px;
+  padding:12px;
+  margin:8px 0 13px;
+  color:var(--text);
+  font-size:14px;
+}
+.quiz-question {
+  font-size:15px;
+  font-weight:650;
+  margin:15px 0 10px;
+}
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  border:1px solid #E5E8EC;
+  background:#FAFAFA;
+  border-radius:12px;
+  padding:13px;
+  margin:8px 0;
+  color:var(--text);
+  font-size:14px;
+}
+.quiz-option.selected {
+  border:2px solid var(--navy);
+  background:#F0F3F8;
+}
+#quizResult {
+  font-size:14px;
+  margin-top:12px;
+  font-weight:650;
+}
+.bottom-note {
+  text-align:center;
+  color:#929AA4;
+  font-size:11px;
+  padding:20px 0;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Daily American English</h1>
-<p>15 Minutes of Natural American English Every Day</p>
+  <div class="brand">DAILY AMERICAN ENGLISH</div>
+  <h1>Learn English Naturally.</h1>
+  <p>Simple English. Real American Conversations.</p>
+
+  <div class="dayline">
+    <span id="dayTitle">DAY 01</span>
+    <span>15 MINUTES DAILY</span>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="dayline">
+    <span id="progressText">Day 1 of 365</span>
+    <span id="percentText">0% completed</span>
+  </div>
 </header>
+
 <main>
-<div class="card">
-<div class="small" id="day">DAY 1 / 365</div>
-<h2 id="topic">Greetings & Introductions</h2>
-<p class="small">Today's lesson · 15 minutes</p>
-<div class="progress"><div id="progress"></div></div>
-<p class="small" id="progressText">0 of 365 days completed</p>
+
+<section class="card">
+  <div class="section-title">TODAY'S EXPRESSIONS</div>
+  <div class="sub">10 useful expressions for everyday American English</div>
+  <div id="expressions"></div>
+</section>
+
+<section class="card">
+  <div class="section-title">PRACTICE DIALOGUE</div>
+  <div class="sub">Listen and practice a natural conversation</div>
+  <div id="dialogue"></div>
+  <div class="dialogue-actions">
+    <button class="primary" onclick="playDialogue()">▶ Play Conversation</button>
+    <button class="secondary" onclick="stopSpeech()">Stop</button>
+  </div>
+</section>
+
+<section class="sound-card">
+  <div class="section-title">LISTEN & SPEAK</div>
+  <p>Listen to American pronunciation and practice speaking.</p>
+
+  <label style="font-size:13px;font-weight:650">Choose a voice</label>
+  <select id="voiceSelect" class="voice-select">
+    <option value="female">Female American Voice</option>
+    <option value="male">Male American Voice</option>
+  </select>
+
+  <div class="dialogue-actions">
+    <button class="primary" onclick="playPractice(0.75)">Slow Speed</button>
+    <button class="secondary" onclick="playPractice(1)">Normal Speed</button>
+    <button class="secondary" onclick="stopSpeech()">Stop</button>
+  </div>
+  <p id="voiceStatus">American English pronunciation</p>
+</section>
+
+<section class="card">
+  <div class="section-title">DAILY QUIZ</div>
+  <div class="sub">Check what you learned today</div>
+  <div class="quiz-question" id="question"></div>
+  <div id="options"></div>
+  <button class="primary" onclick="checkAnswer()">Check Answer</button>
+  <div id="quizResult"></div>
+</section>
+
+<section class="card">
+  <div class="section-title">YOUR LEARNING PROGRESS</div>
+  <p id="learnedText" style="font-size:14px;color:#647184">
+    Complete today's lesson to track your progress.
+  </p>
+  <button class="secondary" onclick="completeLesson()">Complete Today's Lesson</button>
+</section>
+
+<div class="bottom-note">
+  DAILY AMERICAN ENGLISH · LEARN A LITTLE EVERY DAY
 </div>
 
-<nav>
-<button class="secondary" onclick="changeDay(-1)">Previous</button>
-<button onclick="changeDay(1)">Next Day</button>
-</nav>
-
-<div class="card">
-<h3>1. Today's Expressions</h3>
-<div id="expressions"></div>
-</div>
-
-<div class="card">
-<h3>2. Natural Conversation</h3>
-<div id="conversation"></div>
-</div>
-
-<div class="card">
-<h3>3. Listening & Speaking</h3>
-<p class="small">Choose a voice and listen to today's English.</p>
-<select id="voice"></select>
-<p><button onclick="setRate(0.75)">Slow</button>
-<button onclick="setRate(1)">Normal</button></p>
-<button onclick="playAll()">Listen to All</button>
-</div>
-
-<div class="card">
-<h3>4. Speaking Practice</h3>
-<p id="prompt">Read the English expressions aloud three times.</p>
-<button onclick="speakText(document.getElementById('prompt').textContent)">Listen</button>
-</div>
-
-<div class="card">
-<h3>5. Daily Quiz</h3>
-<p id="question"></p>
-<div id="answers"></div>
-<p id="result" class="small"></p>
-</div>
-
-<div class="card">
-<h3>6. Today's Progress</h3>
-<button onclick="completeDay()">Mark Day as Completed</button>
-<p class="small" id="completed"></p>
-</div>
 </main>
 
 <script>
-const lessons=[
+const lessons = [
 {
-topic:"Greetings & Introductions",
 expressions:[
 ["How's it going?","最近怎么样？"],
-["How are you doing?","你最近怎么样？"],
-["Pretty good, thanks.","挺好的，谢谢。"],
-["Not bad. How about you?","还不错，你呢？"],
+["I'm doing pretty well.","我挺好的。"],
+["How about you?","你呢？"],
+["What have you been up to?","你最近在忙什么？"],
+["Not much.","没什么特别的。"],
+["It's been a while.","好久不见。"],
 ["Good to see you.","很高兴见到你。"],
-["It's been a while.","好久不见了。"],
-["What have you been up to?","最近在忙什么？"],
-["I'm doing great.","我很好。"],
-["Nice meeting you.","很高兴认识你。"],
-["Have a good one!","祝你今天愉快！"]
+["Sounds good.","听起来不错。"],
+["No worries.","没关系。"],
+["Take care.","保重。"]
 ],
-conversation:[
-["A","Hey! How's it going?","嘿！最近怎么样？"],
-["B","Pretty good. How about you?","挺好的，你呢？"],
-["A","I'm doing great, thanks.","我很好，谢谢。"],
-["B","Good to see you!","很高兴见到你！"],
-["A","You too. Have a good one!","我也是，祝你今天愉快！"]
+dialogue:[
+["A","Hey, how's it going?","嗨，最近怎么样？"],
+["B","Pretty good. How about you?","挺好的。你呢？"],
+["A","I'm doing well. It's been a while!","我挺好的。好久不见！"],
+["B","Yeah! Good to see you.","是啊！很高兴见到你。"]
 ],
-question:"What is a natural response to 'How's it going?'",
-answers:["Pretty good, thanks.","I am go.","How are going?"],correct:0
+question:"What does 'How's it going?' mean?",
+options:["你要去哪里？","最近怎么样？","你叫什么名字？"],
+answer:1
 },
 {
-topic:"Meeting Someone New",
 expressions:[
-["What's your name?","你叫什么名字？"],
-["I'm Alex.","我叫Alex。"],
+["What do you do?","你是做什么工作的？"],
 ["Where are you from?","你来自哪里？"],
-["I'm from China.","我来自中国。"],
-["Where do you live?","你住在哪里？"],
-["I live in New York.","我住在纽约。"],
-["What do you do?","你做什么工作？"],
-["I'm a student.","我是一名学生。"],
-["Nice to meet you.","很高兴认识你。"],
-["Likewise!","我也一样！"]
+["I live nearby.","我住在附近。"],
+["That's interesting.","那很有意思。"],
+["Really?","真的吗？"],
+["I see.","我明白了。"],
+["That's great.","那太好了。"],
+["Nice meeting you.","很高兴认识你。"],
+["Let me think.","让我想想。"],
+["I'm not sure.","我不太确定。"]
 ],
-conversation:[
-["A","Hi, I'm Sarah. What's your name?","你好，我叫Sarah。你叫什么？"],
-["B","I'm Alex. Nice to meet you.","我叫Alex，很高兴认识你。"],
-["A","Nice to meet you, too. Where are you from?","我也很高兴认识你。你来自哪里？"],
+dialogue:[
+["A","Where are you from?","你来自哪里？"],
 ["B","I'm from China, but I live in New York.","我来自中国，但住在纽约。"],
-["A","That's nice!","真不错！"]
+["A","That's interesting!","那很有意思！"],
+["B","What about you?","你呢？"]
 ],
-question:"How do you respond to 'Nice to meet you'?",
-answers:["Nice to meet you, too.","I am nice.","Meet you nice."],correct:0
+question:"What does 'I'm not sure' mean?",
+options:["我很确定","我不太确定","我不知道你"],
+answer:1
 },
 {
-topic:"At a Coffee Shop",
 expressions:[
-["Can I get a coffee?","我可以要一杯咖啡吗？"],
-["I'd like a latte.","我想要一杯拿铁。"],
-["What sizes do you have?","你们有什么杯型？"],
-["A medium, please.","请给我中杯。"],
-["Can I get it iced?","可以做成冰的吗？"],
+["Could you help me?","你能帮我吗？"],
+["Of course.","当然可以。"],
+["Just a moment.","请稍等。"],
+["Here you go.","给你。"],
+["Thank you so much.","非常感谢。"],
+["I appreciate it.","我很感激。"],
+["That's very kind of you.","你真好。"],
+["No problem at all.","完全没问题。"],
+["Can you show me?","你能给我看看吗？"],
+["I got it.","我明白了。"]
+],
+dialogue:[
+["A","Could you help me with this?","你能帮我一下吗？"],
+["B","Of course. What's the problem?","当然。有什么问题？"],
+["A","I can't open this file.","我打不开这个文件。"],
+["B","No problem. Let me take a look.","没问题。我看看。"]
+],
+question:"What does 'Of course' mean?",
+options:["当然","可能吧","再见"],
+answer:0
+},
+{
+expressions:[
+["I'm on my way.","我正在路上。"],
+["I'll be there soon.","我很快就到。"],
+["I'm running late.","我要迟到了。"],
+["Give me five minutes.","给我五分钟。"],
+["Where are you?","你在哪里？"],
+["I'm almost there.","我快到了。"],
+["See you soon.","一会儿见。"],
+["No rush.","不用着急。"],
+["Drive safely.","开车小心。"],
+["Let me know.","告诉我一声。"]
+],
+dialogue:[
+["A","Are you close?","你快到了吗？"],
+["B","Yes, I'm on my way.","是的，我正在路上。"],
+["A","No rush. Drive safely.","不用着急，开车小心。"],
+["B","Thanks. I'll be there soon.","谢谢，我很快就到。"]
+],
+question:"What does 'I'm running late' mean?",
+options:["我提前到了","我要迟到了","我正在跑步"],
+answer:1
+},
+{
+expressions:[
+["How much is this?","这个多少钱？"],
+["Can I try it on?","我可以试穿吗？"],
+["Do you have another size?","有其他尺码吗？"],
+["I'm just looking.","我只是看看。"],
+["That's too expensive.","那个太贵了。"],
+["I'll take it.","我买这个。"],
+["Can I pay by card?","可以刷卡吗？"],
+["Do you have a discount?","有折扣吗？"],
+["Where is the checkout?","收银台在哪里？"],
+["Have a good day.","祝你今天愉快。"]
+],
+dialogue:[
+["A","Can I help you?","需要帮忙吗？"],
+["B","I'm just looking, thanks.","我只是看看，谢谢。"],
+["A","Sure. Let me know if you need anything.","好的，需要什么随时告诉我。"],
+["B","Thanks, I will.","谢谢，我会的。"]
+],
+question:"What does 'I'm just looking' mean?",
+options:["我只是看看","我要买这个","我在找人"],
+answer:0
+},
+{
+expressions:[
+["Could I get a coffee?","可以给我一杯咖啡吗？"],
 ["For here or to go?","在这里喝还是带走？"],
 ["To go, please.","请打包带走。"],
+["What do you recommend?","你推荐什么？"],
+["I'd like this one.","我想要这个。"],
+["Can I see the menu?","可以看看菜单吗？"],
 ["That's all, thanks.","就这些，谢谢。"],
-["Can I pay by card?","可以刷卡吗？"],
+["Could I get the check?","可以结账吗？"],
+["Everything was delicious.","所有东西都很好吃。"],
 ["Keep the change.","不用找了。"]
 ],
-conversation:[
-["A","Hi! What can I get for you?","你好！您想要什么？"],
-["B","Can I get a medium latte?","我想要一杯中杯拿铁。"],
-["A","Sure. Hot or iced?","好的，热的还是冰的？"],
-["B","Iced, please. To go.","请做冰的，打包带走。"],
-["A","Of course. Anything else?","当然。还需要别的吗？"],
-["B","That's all, thanks.","就这些，谢谢。"]
+dialogue:[
+["A","What can I get for you?","您想要点什么？"],
+["B","Could I get a coffee, please?","可以给我一杯咖啡吗？"],
+["A","Sure. For here or to go?","好的，在这里喝还是带走？"],
+["B","To go, please.","请打包带走。"]
 ],
 question:"What does 'To go' mean?",
-answers:["Take it away.","Eat here.","Come tomorrow."],correct:0
+options:["在这里","带走","不要了"],
+answer:1
 },
 {
-topic:"Ordering Food",
 expressions:[
-["Could I see the menu?","可以给我看一下菜单吗？"],
-["I'd like the chicken.","我想要鸡肉。"],
-["What do you recommend?","你推荐什么？"],
-["I'll have this.","我要这个。"],
-["No onions, please.","请不要放洋葱。"],
-["Can I get some water?","可以给我一些水吗？"],
-["We're ready to order.","我们准备好点餐了。"],
-["Could we get the check?","可以结账吗？"],
-["Everything was great.","一切都很好。"],
-["Can I get a box?","可以给我一个打包盒吗？"]
+["What time is it?","现在几点了？"],
+["I'm free tomorrow.","我明天有空。"],
+["Are you available?","你有时间吗？"],
+["That works for me.","我可以。"],
+["Let's make a plan.","我们计划一下吧。"],
+["What do you think?","你觉得怎么样？"],
+["I agree with you.","我同意你。"],
+["That makes sense.","有道理。"],
+["Let me check.","让我查一下。"],
+["I'll get back to you.","我之后回复你。"]
 ],
-conversation:[
-["A","Are you ready to order?","您准备好点餐了吗？"],
-["B","Yes. What do you recommend?","是的。你推荐什么？"],
-["A","The grilled chicken is very popular.","烤鸡很受欢迎。"],
-["B","Sounds good. I'll have that.","听起来不错，我就要这个。"],
-["A","Anything to drink?","需要喝点什么吗？"],
-["B","Just water, please.","请给我水就好。"]
+dialogue:[
+["A","Are you available tomorrow?","你明天有时间吗？"],
+["B","Yes, I'm free in the afternoon.","有，下午有空。"],
+["A","How about three o'clock?","三点怎么样？"],
+["B","That works for me.","我可以。"]
 ],
-question:"How do you ask for the bill?",
-answers:["Could we get the check?","Where is my food?","How are you?"],correct:0
-},
-{
-topic:"Asking for Directions",
-expressions:[
-["Excuse me.","打扰一下。"],
-["Where is the nearest bank?","最近的银行在哪里？"],
-["How do I get there?","我怎么去那里？"],
-["Is it far from here?","离这里远吗？"],
-["It's around the corner.","就在拐角附近。"],
-["Go straight ahead.","一直往前走。"],
-["Turn left at the light.","在红绿灯处左转。"],
-["It's on your right.","在你的右边。"],
-["Can I walk there?","我可以走过去吗？"],
-["Thanks for your help.","谢谢你的帮助。"]
-],
-conversation:[
-["A","Excuse me. Where's the nearest bank?","打扰一下，最近的银行在哪里？"],
-["B","It's two blocks away.","离这里两个街区。"],
-["A","Can I walk there?","我可以走过去吗？"],
-["B","Yes. Just go straight ahead.","可以，直接往前走就行。"],
-["A","Thanks for your help!","谢谢你的帮助！"]
-],
-question:"What does 'Go straight ahead' mean?",
-answers:["一直往前走","向左转","停下来"],correct:0
-},
-{
-topic:"Making Plans",
-expressions:[
-["Are you free tomorrow?","你明天有空吗？"],
-["Do you want to hang out?","你想一起出去玩吗？"],
-["That sounds great.","听起来不错。"],
-["What time works for you?","你什么时间方便？"],
-["How about Saturday?","星期六怎么样？"],
-["I'm available in the afternoon.","我下午有空。"],
-["Let's meet at noon.","我们中午见吧。"],
-["I'll let you know.","我会告诉你的。"],
-["Something came up.","临时有点事。"],
-["Can we reschedule?","我们可以改个时间吗？"]
-],
-conversation:[
-["A","Are you free this weekend?","你这周末有空吗？"],
-["B","I think so. What's up?","应该有，怎么了？"],
-["A","Do you want to grab lunch?","想一起吃午饭吗？"],
-["B","Sure! What time?","当然！几点？"],
-["A","How about noon?","中午怎么样？"],
-["B","Sounds good!","好啊！"]
-],
-question:"How do you naturally agree to a plan?",
-answers:["Sounds good!","I sound good.","Sound is good."],correct:0
-},
-{
-topic:"Saying Goodbye",
-expressions:[
-["I've gotta go.","我得走了。"],
-["It was nice seeing you.","很高兴见到你。"],
-["See you later.","回头见。"],
-["Talk to you soon.","回头再聊。"],
-["Take care.","保重。"],
-["Have a safe trip.","一路平安。"],
-["Drive safe.","开车小心。"],
-["I'll catch you later.","回头再找你。"],
-["Have a great day.","祝你今天愉快。"],
-["See you around.","回头见。"]
-],
-conversation:[
-["A","I've gotta go. It's getting late.","我得走了，时间不早了。"],
-["B","No problem. It was nice seeing you.","没关系，很高兴见到你。"],
-["A","You too. Take care!","我也是，保重！"],
-["B","Drive safe!","开车小心！"]
-],
-question:"Which phrase is a natural way to say goodbye?",
-answers:["Take care!","Take you!","Care take!"],correct:0
+question:"What does 'That works for me' mean?",
+options:["我不喜欢","我可以","我不知道"],
+answer:1
 }
 ];
 
-let day=1,rate=1,completedDays=JSON.parse(localStorage.getItem("completedDays")||"[]");
-function getLesson(){return lessons[(day-1)%lessons.length]}
-function speakText(text){
-if(!("speechSynthesis" in window)){alert("Speech is not supported.");return}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text);
-u.lang="en-US";u.rate=rate;
-let voices=speechSynthesis.getVoices();
-let chosen=voices.find(v=>v.name===document.getElementById("voice").value);
-if(chosen)u.voice=chosen;
-speechSynthesis.speak(u);
+let selected = -1;
+let currentLesson;
+let voices = [];
+let completed = false;
+
+function getDay() {
+  const today = new Date();
+  const key = "dae_start_date";
+  let start = localStorage.getItem(key);
+  if (!start) {
+    start = today.toISOString().slice(0,10);
+    localStorage.setItem(key,start);
+  }
+  const a = new Date(start+"T12:00:00");
+  const b = new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
+  return Math.min(365,Math.max(1,Math.floor((b-a)/86400000)+1));
 }
-function setRate(r){rate=r}
-function showDay(){
-let l=getLesson();
-document.getElementById("day").textContent="DAY "+day+" / 365";
-document.getElementById("topic").textContent=l.topic;
-document.getElementById("progress").style.width=(completedDays.length/365*100)+"%";
-document.getElementById("progressText").textContent=completedDays.length+" of 365 days completed";
-document.getElementById("expressions").innerHTML=l.expressions.map(x=>`<div class="item"><div class="english">${x[0]}</div><div class="chinese">${x[1]}</div><button onclick="speakText(${JSON.stringify(x[0])})">Listen</button></div>`).join("");
-document.getElementById("conversation").innerHTML=l.conversation.map(x=>`<div class="item"><b>${x[0]}</b><div class="english">${x[1]}</div><div class="chinese">${x[2]}</div><button onclick="speakText(${JSON.stringify(x[1])})">Listen</button></div>`).join("");
-document.getElementById("question").textContent=l.question;
-document.getElementById("answers").innerHTML=l.answers.map((a,i)=>`<button class="secondary" onclick="answer(${i})">${a}</button>`).join("");
-document.getElementById("result").textContent="";
-document.getElementById("completed").textContent=completedDays.includes(day)?"This day is completed.":"Not completed yet.";
-document.getElementById("prompt").textContent="Practice today's topic: "+l.topic+". Read each expression aloud.";
+
+const day = getDay();
+currentLesson = lessons[(day-1)%lessons.length];
+
+document.getElementById("dayTitle").textContent =
+"DAY "+String(day).padStart(2,"0");
+document.getElementById("progressText").textContent =
+"Day "+day+" of 365";
+document.getElementById("progressBar").style.width =
+(day/365*100)+"%";
+document.getElementById("percentText").textContent =
+Math.round(day/365*100)+"% completed";
+
+function renderExpressions() {
+  const area = document.getElementById("expressions");
+  area.innerHTML = "";
+  currentLesson.expressions.forEach((item,i)=>{
+    const div = document.createElement("div");
+    div.className = "expression";
+    const top = document.createElement("div");
+    top.className = "expression-top";
+    const left = document.createElement("div");
+    const english = document.createElement("div");
+    english.className = "english";
+    english.textContent = (i+1)+". "+item[0];
+    const chinese = document.createElement("div");
+    chinese.className = "chinese";
+    chinese.textContent = item[1];
+    left.append(english,chinese);
+    const btn = document.createElement("button");
+    btn.className = "listen";
+    btn.textContent = "▶ Listen";
+    btn.onclick = ()=>speak(item[0],1);
+    top.append(left,btn);
+    div.append(top);
+    area.append(div);
+  });
 }
-function answer(i){
-let l=getLesson();
-document.getElementById("result").textContent=i===l.correct?"Correct! Great job!":"Not quite. Try again!";
+
+function renderDialogue() {
+  const area = document.getElementById("dialogue");
+  area.innerHTML = "";
+  currentLesson.dialogue.forEach((item)=>{
+    const div = document.createElement("div");
+    div.className = "dialogue";
+    const speaker = document.createElement("div");
+    speaker.className = "speaker";
+    speaker.textContent = "SPEAKER "+item[0];
+    const line = document.createElement("div");
+    line.className = "line";
+    line.textContent = item[1];
+    const translation = document.createElement("div");
+    translation.className = "translation";
+    translation.textContent = item[2];
+    const btn = document.createElement("button");
+    btn.className = "listen";
+    btn.textContent = "▶ Listen";
+    btn.style.marginTop = "10px";
+    btn.onclick = ()=>speak(item[1],1);
+    div.append(speaker,line,translation,btn);
+    area.append(div);
+  });
 }
-function completeDay(){
-if(!completedDays.includes(day)){completedDays.push(day);localStorage.setItem("completedDays",JSON.stringify(completedDays))}
-showDay();
+
+function renderQuiz() {
+  document.getElementById("question").textContent =
+  currentLesson.question;
+  const area = document.getElementById("options");
+  area.innerHTML = "";
+  selected = -1;
+  currentLesson.options.forEach((option,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.textContent = option;
+    btn.onclick = ()=>{
+      selected=i;
+      document.querySelectorAll(".quiz-option").forEach((b,j)=>{
+        b.classList.toggle("selected",j===i);
+      });
+    };
+    area.append(btn);
+  });
+  document.getElementById("quizResult").textContent="";
 }
-function changeDay(n){day=Math.max(1,Math.min(365,day+n));showDay()}
-function playAll(){
-let l=getLesson();
-let texts=[...l.expressions.map(x=>x[0]),...l.conversation.map(x=>x[1])];
-let i=0;
-function next(){
-if(i>=texts.length)return;
-let u=new SpeechSynthesisUtterance(texts[i++]);u.lang="en-US";u.rate=rate;
-u.onend=next;speechSynthesis.speak(u);
+
+function checkAnswer() {
+  const result = document.getElementById("quizResult");
+  if(selected<0) {
+    result.textContent="Please select an answer first.";
+    return;
+  }
+  if(selected===currentLesson.answer) {
+    result.textContent="Correct! Well done.";
+  } else {
+    result.textContent="Not quite. Try again!";
+  }
 }
-speechSynthesis.cancel();next();
+
+function loadVoices() {
+  if(!("speechSynthesis" in window)) {
+    document.getElementById("voiceStatus").textContent =
+    "Speech is not supported by this browser.";
+    return;
+  }
+  voices=window.speechSynthesis.getVoices();
 }
-function loadVoices(){
-let v=speechSynthesis.getVoices();
-document.getElementById("voice").innerHTML="";
-v.filter(x=>x.lang==="en-US").forEach(x=>{
-let o=document.createElement("option");o.value=x.name;o.textContent=x.name;
-document.getElementById("voice").appendChild(o);
-});
+if("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
 }
-if("speechSynthesis" in window){
-loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
+
+function getSelectedVoice() {
+  const gender=document.getElementById("voiceSelect").value;
+  const american=voices.filter(v=>v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  if(!american.length) return null;
+  const femaleNames=["samantha","ava","allison","susan","karen","siri female"];
+  const maleNames=["alex","daniel","fred","tom","aaron","siri male"];
+  const names=gender==="female"?femaleNames:maleNames;
+  return american.find(v=>names.some(n=>v.name.toLowerCase().includes(n))) || american[0];
 }
-showDay();
+
+function speak(text,rate=1) {
+  if(!("speechSynthesis" in window)) {
+    alert("Speech is not supported on this device.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="en-US";
+  utterance.rate=rate;
+  utterance.pitch=document.getElementById("voiceSelect").value==="female"?1.05:0.9;
+  const voice=getSelectedVoice();
+  if(voice) utterance.voice=voice;
+  utterance.onerror=()=> {
+    document.getElementById("voiceStatus").textContent =
+    "Could not play audio. Please try again.";
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function playDialogue() {
+  if(!("speechSynthesis" in window)) return;
+  stopSpeech();
+  let i=0;
+  function next() {
+    if(i>=currentLesson.dialogue.length) return;
+    const line=currentLesson.dialogue[i++][1];
+    const u=new SpeechSynthesisUtterance(line);
+    u.lang="en-US";
+    u.rate=0.9;
+    const voice=getSelectedVoice();
+    if(voice) u.voice=voice;
+    u.onend=next;
+    u.onerror=next;
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+
+function playPractice(rate) {
+  const text=currentLesson.expressions.map(x=>x[0]).join(". ");
+  speak(text,rate);
+}
+
+function completeLesson() {
+  const key="dae_completed";
+  let days=JSON.parse(localStorage.getItem(key)||"[]");
+  if(!days.includes(day)) days.push(day);
+  localStorage.setItem(key,JSON.stringify(days));
+  completed=true;
+  document.getElementById("learnedText").textContent =
+  "You have completed "+days.length+" daily lessons. Keep going!";
+}
+
+renderExpressions();
+renderDialogue();
+renderQuiz();
+
+const completedDays=JSON.parse(localStorage.getItem("dae_completed")||"[]");
+document.getElementById("learnedText").textContent =
+"You have completed "+completedDays.length+" daily lessons. Keep going!";
 </script>
 </body>
 </html>
