@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#172B4D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10284B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Daily English">
@@ -13,13 +13,15 @@
 
 <style>
 :root {
-  --navy:#172B4D;
-  --cream:#F4F3EF;
-  --gold:#E9E2D3;
-  --green:#DCE8E4;
+  --navy:#10284B;
+  --navy2:#1D3C65;
+  --gold:#D7C49A;
+  --cream:#F5F6F8;
   --white:#FFFFFF;
-  --text:#263449;
-  --muted:#788393;
+  --text:#26364B;
+  --muted:#8290A1;
+  --line:#E9EDF2;
+  --green:#E7F0EC;
 }
 * {box-sizing:border-box}
 body {
@@ -29,45 +31,51 @@ body {
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   padding-bottom:35px;
 }
+button,select {font:inherit}
+button {cursor:pointer}
 header {
-  background:var(--navy);
+  background:linear-gradient(145deg,#10284B,#1D3C65);
   color:white;
-  padding:32px 22px 28px;
-  border-radius:0 0 25px 25px;
+  padding:32px 22px 26px;
+  border-radius:0 0 28px 28px;
+  box-shadow:0 8px 24px rgba(16,40,75,.13);
 }
 .brand {
-  font-size:13px;
-  letter-spacing:2px;
-  opacity:.85;
-  font-weight:600;
+  font-size:12px;
+  letter-spacing:2.5px;
+  font-weight:700;
+  color:#E0D2B3;
 }
 header h1 {
-  font-size:27px;
+  font-size:28px;
   line-height:1.2;
-  margin:19px 0 8px;
+  margin:20px 0 8px;
 }
 header p {
   margin:0;
-  color:#D9E0EA;
+  color:#D8E1ED;
   font-size:14px;
 }
 .dayline {
   display:flex;
   justify-content:space-between;
+  gap:10px;
   margin-top:25px;
-  font-size:13px;
+  font-size:12px;
+  color:#E4EAF1;
 }
 .progress {
   height:6px;
-  background:#52627A;
+  background:#526783;
   border-radius:10px;
-  margin-top:10px;
+  margin-top:11px;
   overflow:hidden;
 }
 .progress div {
   height:100%;
-  background:#E9E2D3;
+  background:var(--gold);
   width:0%;
+  transition:width .3s;
 }
 main {
   max-width:650px;
@@ -76,26 +84,27 @@ main {
 }
 .card {
   background:white;
-  border-radius:18px;
+  border-radius:19px;
   padding:20px 17px;
   margin:15px 0;
-  box-shadow:0 4px 16px rgba(23,43,77,.055);
+  box-shadow:0 4px 18px rgba(16,40,75,.045);
 }
 .section-title {
   color:var(--navy);
   font-size:16px;
-  font-weight:750;
-  letter-spacing:.5px;
+  font-weight:800;
+  letter-spacing:.4px;
   margin-bottom:5px;
 }
 .sub {
   color:var(--muted);
   font-size:12px;
+  line-height:1.5;
   margin-bottom:17px;
 }
 .expression {
   padding:14px 0;
-  border-bottom:1px solid #EEF0F2;
+  border-bottom:1px solid var(--line);
 }
 .expression:last-child {border:0}
 .expression-top {
@@ -107,40 +116,39 @@ main {
 .english {
   font-size:16px;
   font-weight:650;
-  line-height:1.4;
+  line-height:1.45;
 }
 .chinese {
-  color:#7D8794;
+  color:var(--muted);
   font-size:13px;
   margin-top:5px;
 }
 .listen {
   border:0;
   border-radius:20px;
-  background:var(--gold);
+  background:#E9E2D3;
   color:var(--navy);
   padding:9px 13px;
   font-size:12px;
-  font-weight:700;
+  font-weight:750;
   white-space:nowrap;
 }
-button {cursor:pointer}
 .dialogue {
-  background:#F7F8FA;
-  border-radius:13px;
-  padding:13px;
+  background:#F5F7FA;
+  border-radius:14px;
+  padding:14px;
   margin:10px 0;
 }
 .dialogue .speaker {
   font-size:11px;
   color:#8A95A3;
-  font-weight:700;
+  font-weight:750;
   margin-bottom:5px;
 }
 .dialogue .line {
   font-size:15px;
   line-height:1.5;
-  font-weight:550;
+  font-weight:600;
 }
 .dialogue .translation {
   font-size:12px;
@@ -160,20 +168,20 @@ button {cursor:pointer}
   padding:12px 17px;
   border-radius:22px;
   font-size:13px;
-  font-weight:650;
+  font-weight:700;
 }
 .secondary {
-  background:var(--gold);
+  background:#E9E2D3;
   color:var(--navy);
   border:0;
   padding:12px 17px;
   border-radius:22px;
   font-size:13px;
-  font-weight:650;
+  font-weight:700;
 }
 .sound-card {
   background:var(--green);
-  border-radius:18px;
+  border-radius:19px;
   padding:20px 17px;
   margin:15px 0;
 }
@@ -181,6 +189,7 @@ button {cursor:pointer}
 .sound-card p {
   color:#526B68;
   font-size:13px;
+  line-height:1.5;
 }
 .voice-select {
   width:100%;
@@ -194,7 +203,8 @@ button {cursor:pointer}
 }
 .quiz-question {
   font-size:15px;
-  font-weight:650;
+  font-weight:700;
+  line-height:1.5;
   margin:15px 0 10px;
 }
 .quiz-option {
@@ -216,7 +226,33 @@ button {cursor:pointer}
 #quizResult {
   font-size:14px;
   margin-top:12px;
-  font-weight:650;
+  font-weight:700;
+}
+.nav-buttons {
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+}
+.nav-buttons button {flex:1}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+.stat {
+  background:#F4F6F9;
+  padding:14px;
+  border-radius:13px;
+}
+.stat strong {
+  display:block;
+  color:var(--navy);
+  font-size:23px;
+}
+.stat span {
+  color:var(--muted);
+  font-size:11px;
 }
 .bottom-note {
   text-align:center;
@@ -231,7 +267,7 @@ button {cursor:pointer}
 
 <header>
   <div class="brand">DAILY AMERICAN ENGLISH</div>
-  <h1>Learn English Naturally.</h1>
+  <h1>Speak English Naturally.</h1>
   <p>Simple English. Real American Conversations.</p>
 
   <div class="dayline">
@@ -266,13 +302,11 @@ button {cursor:pointer}
 <section class="sound-card">
   <div class="section-title">LISTEN & SPEAK</div>
   <p>Listen to American pronunciation and practice speaking.</p>
-
   <label style="font-size:13px;font-weight:650">Choose a voice</label>
   <select id="voiceSelect" class="voice-select">
     <option value="female">Female American Voice</option>
     <option value="male">Male American Voice</option>
   </select>
-
   <div class="dialogue-actions">
     <button class="primary" onclick="playPractice(0.75)">Slow Speed</button>
     <button class="secondary" onclick="playPractice(1)">Normal Speed</button>
@@ -292,20 +326,28 @@ button {cursor:pointer}
 
 <section class="card">
   <div class="section-title">YOUR LEARNING PROGRESS</div>
-  <p id="learnedText" style="font-size:14px;color:#647184">
+  <div class="stats">
+    <div class="stat"><strong id="completedCount">0</strong><span>Lessons completed</span></div>
+    <div class="stat"><strong id="completionPercent">0%</strong><span>365-day progress</span></div>
+  </div>
+  <p id="learnedText" style="font-size:13px;color:#647184">
     Complete today's lesson to track your progress.
   </p>
-  <button class="secondary" onclick="completeLesson()">Complete Today's Lesson</button>
+  <button class="primary" onclick="completeLesson()">Complete Today's Lesson</button>
 </section>
+
+<div class="nav-buttons">
+  <button class="secondary" onclick="changeDay(-1)">← Previous Day</button>
+  <button class="primary" onclick="changeDay(1)">Next Day →</button>
+</div>
 
 <div class="bottom-note">
   DAILY AMERICAN ENGLISH · LEARN A LITTLE EVERY DAY
 </div>
-
 </main>
 
 <script>
-const lessons = [
+const course = [
 {
 expressions:[
 ["How's it going?","最近怎么样？"],
@@ -322,8 +364,8 @@ expressions:[
 dialogue:[
 ["A","Hey, how's it going?","嗨，最近怎么样？"],
 ["B","Pretty good. How about you?","挺好的。你呢？"],
-["A","I'm doing well. It's been a while!","我挺好的。好久不见！"],
-["B","Yeah! Good to see you.","是啊！很高兴见到你。"]
+["A","I'm doing well. It's been a while!","我挺好的，好久不见！"],
+["B","Yeah! Good to see you.","是啊，很高兴见到你。"]
 ],
 question:"What does 'How's it going?' mean?",
 options:["你要去哪里？","最近怎么样？","你叫什么名字？"],
@@ -349,7 +391,7 @@ dialogue:[
 ["B","What about you?","你呢？"]
 ],
 question:"What does 'I'm not sure' mean?",
-options:["我很确定","我不太确定","我不知道你"],
+options:["我很确定","我不太确定","我不认识你"],
 answer:1
 },
 {
@@ -369,7 +411,7 @@ dialogue:[
 ["A","Could you help me with this?","你能帮我一下吗？"],
 ["B","Of course. What's the problem?","当然。有什么问题？"],
 ["A","I can't open this file.","我打不开这个文件。"],
-["B","No problem. Let me take a look.","没问题。我看看。"]
+["B","No problem. Let me take a look.","没问题，我看看。"]
 ],
 question:"What does 'Of course' mean?",
 options:["当然","可能吧","再见"],
@@ -469,115 +511,156 @@ answer:1
 }
 ];
 
+let day = 1;
 let selected = -1;
-let currentLesson;
 let voices = [];
-let completed = false;
+let speakingQueue = [];
+let queueIndex = 0;
 
-function getDay() {
-  const today = new Date();
-  const key = "dae_start_date";
-  let start = localStorage.getItem(key);
-  if (!start) {
-    start = today.toISOString().slice(0,10);
-    localStorage.setItem(key,start);
-  }
-  const a = new Date(start+"T12:00:00");
-  const b = new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
-  return Math.min(365,Math.max(1,Math.floor((b-a)/86400000)+1));
+function getSavedDay() {
+  return Math.max(1,Math.min(365,Number(localStorage.getItem("dae_current_day"))||1));
 }
 
-const day = getDay();
-currentLesson = lessons[(day-1)%lessons.length];
+day = getSavedDay();
 
-document.getElementById("dayTitle").textContent =
-"DAY "+String(day).padStart(2,"0");
-document.getElementById("progressText").textContent =
-"Day "+day+" of 365";
-document.getElementById("progressBar").style.width =
-(day/365*100)+"%";
-document.getElementById("percentText").textContent =
-Math.round(day/365*100)+"% completed";
+function lessonForDay(n) {
+  return course[(n-1)%course.length];
+}
 
-function renderExpressions() {
-  const area = document.getElementById("expressions");
-  area.innerHTML = "";
-  currentLesson.expressions.forEach((item,i)=>{
-    const div = document.createElement("div");
-    div.className = "expression";
-    const top = document.createElement("div");
-    top.className = "expression-top";
-    const left = document.createElement("div");
-    const english = document.createElement("div");
-    english.className = "english";
-    english.textContent = (i+1)+". "+item[0];
-    const chinese = document.createElement("div");
-    chinese.className = "chinese";
-    chinese.textContent = item[1];
+function renderLesson() {
+  const lesson = lessonForDay(day);
+
+  document.getElementById("dayTitle").textContent =
+    "DAY "+String(day).padStart(2,"0");
+  document.getElementById("progressText").textContent =
+    "Day "+day+" of 365";
+
+  const done = getCompleted();
+  const percent = Math.round(done.length/365*100);
+
+  document.getElementById("progressBar").style.width = percent+"%";
+  document.getElementById("percentText").textContent = percent+"% completed";
+  document.getElementById("completedCount").textContent = done.length;
+  document.getElementById("completionPercent").textContent = percent+"%";
+
+  const expressions = document.getElementById("expressions");
+  expressions.innerHTML = "";
+
+  lesson.expressions.forEach((item,i)=>{
+    const div=document.createElement("div");
+    div.className="expression";
+
+    const top=document.createElement("div");
+    top.className="expression-top";
+
+    const left=document.createElement("div");
+    const english=document.createElement("div");
+    english.className="english";
+    english.textContent=(i+1)+". "+item[0];
+
+    const chinese=document.createElement("div");
+    chinese.className="chinese";
+    chinese.textContent=item[1];
+
     left.append(english,chinese);
-    const btn = document.createElement("button");
-    btn.className = "listen";
-    btn.textContent = "▶ Listen";
-    btn.onclick = ()=>speak(item[0],1);
+
+    const btn=document.createElement("button");
+    btn.className="listen";
+    btn.textContent="▶ Listen";
+    btn.onclick=()=>speak(item[0],1);
+
     top.append(left,btn);
     div.append(top);
-    area.append(div);
+    expressions.append(div);
   });
-}
 
-function renderDialogue() {
-  const area = document.getElementById("dialogue");
-  area.innerHTML = "";
-  currentLesson.dialogue.forEach((item)=>{
-    const div = document.createElement("div");
-    div.className = "dialogue";
-    const speaker = document.createElement("div");
-    speaker.className = "speaker";
-    speaker.textContent = "SPEAKER "+item[0];
-    const line = document.createElement("div");
-    line.className = "line";
-    line.textContent = item[1];
-    const translation = document.createElement("div");
-    translation.className = "translation";
-    translation.textContent = item[2];
-    const btn = document.createElement("button");
-    btn.className = "listen";
-    btn.textContent = "▶ Listen";
-    btn.style.marginTop = "10px";
-    btn.onclick = ()=>speak(item[1],1);
+  const dialogue=document.getElementById("dialogue");
+  dialogue.innerHTML="";
+
+  lesson.dialogue.forEach(item=>{
+    const div=document.createElement("div");
+    div.className="dialogue";
+
+    const speaker=document.createElement("div");
+    speaker.className="speaker";
+    speaker.textContent="SPEAKER "+item[0];
+
+    const line=document.createElement("div");
+    line.className="line";
+    line.textContent=item[1];
+
+    const translation=document.createElement("div");
+    translation.className="translation";
+    translation.textContent=item[2];
+
+    const btn=document.createElement("button");
+    btn.className="listen";
+    btn.style.marginTop="10px";
+    btn.textContent="▶ Listen";
+    btn.onclick=()=>speak(item[1],1);
+
     div.append(speaker,line,translation,btn);
-    area.append(div);
+    dialogue.append(div);
   });
-}
 
-function renderQuiz() {
-  document.getElementById("question").textContent =
-  currentLesson.question;
-  const area = document.getElementById("options");
-  area.innerHTML = "";
-  selected = -1;
-  currentLesson.options.forEach((option,i)=>{
-    const btn = document.createElement("button");
-    btn.className = "quiz-option";
-    btn.textContent = option;
-    btn.onclick = ()=>{
+  document.getElementById("question").textContent=lesson.question;
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+  selected=-1;
+
+  lesson.options.forEach((option,i)=>{
+    const btn=document.createElement("button");
+    btn.className="quiz-option";
+    btn.textContent=option;
+    btn.onclick=()=>{
       selected=i;
       document.querySelectorAll(".quiz-option").forEach((b,j)=>{
         b.classList.toggle("selected",j===i);
       });
     };
-    area.append(btn);
+    options.append(btn);
   });
+
   document.getElementById("quizResult").textContent="";
+
+  document.getElementById("learnedText").textContent=
+    "You have completed "+done.length+" lessons. Keep going!";
+}
+
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem("dae_completed")||"[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+function changeDay(amount) {
+  stopSpeech();
+  day=Math.max(1,Math.min(365,day+amount));
+  localStorage.setItem("dae_current_day",day);
+  renderLesson();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function completeLesson() {
+  const done=getCompleted();
+  if(!done.includes(day)) done.push(day);
+  localStorage.setItem("dae_completed",JSON.stringify(done));
+  renderLesson();
+  document.getElementById("learnedText").textContent=
+    "Lesson "+day+" completed. Great work!";
 }
 
 function checkAnswer() {
-  const result = document.getElementById("quizResult");
+  const result=document.getElementById("quizResult");
   if(selected<0) {
     result.textContent="Please select an answer first.";
     return;
   }
-  if(selected===currentLesson.answer) {
+  const lesson=lessonForDay(day);
+  if(selected===lesson.answer) {
     result.textContent="Correct! Well done.";
   } else {
     result.textContent="Not quite. Try again!";
@@ -586,25 +669,36 @@ function checkAnswer() {
 
 function loadVoices() {
   if(!("speechSynthesis" in window)) {
-    document.getElementById("voiceStatus").textContent =
-    "Speech is not supported by this browser.";
+    document.getElementById("voiceStatus").textContent=
+      "Speech is not supported by this browser.";
     return;
   }
   voices=window.speechSynthesis.getVoices();
 }
+
 if("speechSynthesis" in window) {
   loadVoices();
   window.speechSynthesis.onvoiceschanged=loadVoices;
 }
 
+const voiceSelect=document.getElementById("voiceSelect");
+voiceSelect.value=localStorage.getItem("dae_voice")||"female";
+
+voiceSelect.addEventListener("change",()=>{
+  localStorage.setItem("dae_voice",voiceSelect.value);
+});
+
 function getSelectedVoice() {
-  const gender=document.getElementById("voiceSelect").value;
-  const american=voices.filter(v=>v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  const gender=voiceSelect.value;
+  const american=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("en-us"));
   if(!american.length) return null;
-  const femaleNames=["samantha","ava","allison","susan","karen","siri female"];
-  const maleNames=["alex","daniel","fred","tom","aaron","siri male"];
+
+  const femaleNames=["samantha","ava","allison","susan","karen"];
+  const maleNames=["alex","daniel","fred","tom","aaron"];
+
   const names=gender==="female"?femaleNames:maleNames;
-  return american.find(v=>names.some(n=>v.name.toLowerCase().includes(n))) || american[0];
+
+  return american.find(v=>names.some(n=>v.name.toLowerCase().includes(n)))||american[0];
 }
 
 function speak(text,rate=1) {
@@ -612,65 +706,65 @@ function speak(text,rate=1) {
     alert("Speech is not supported on this device.");
     return;
   }
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="en-US";
-  utterance.rate=rate;
-  utterance.pitch=document.getElementById("voiceSelect").value==="female"?1.05:0.9;
+
+  stopSpeech();
+
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";
+  u.rate=rate;
+  u.pitch=voiceSelect.value==="female"?1.05:0.9;
+
   const voice=getSelectedVoice();
-  if(voice) utterance.voice=voice;
-  utterance.onerror=()=> {
-    document.getElementById("voiceStatus").textContent =
-    "Could not play audio. Please try again.";
+  if(voice) u.voice=voice;
+
+  u.onerror=()=>{
+    document.getElementById("voiceStatus").textContent=
+      "Audio error. Please try again.";
   };
-  window.speechSynthesis.speak(utterance);
+
+  window.speechSynthesis.speak(u);
 }
 
 function stopSpeech() {
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  speakingQueue=[];
+  queueIndex=0;
 }
 
 function playDialogue() {
-  if(!("speechSynthesis" in window)) return;
-  stopSpeech();
-  let i=0;
-  function next() {
-    if(i>=currentLesson.dialogue.length) return;
-    const line=currentLesson.dialogue[i++][1];
-    const u=new SpeechSynthesisUtterance(line);
-    u.lang="en-US";
-    u.rate=0.9;
-    const voice=getSelectedVoice();
-    if(voice) u.voice=voice;
-    u.onend=next;
-    u.onerror=next;
-    window.speechSynthesis.speak(u);
-  }
-  next();
+  const lesson=lessonForDay(day);
+  speakingQueue=lesson.dialogue.map(item=>item[1]);
+  queueIndex=0;
+  playNext();
+}
+
+function playNext() {
+  if(queueIndex>=speakingQueue.length) return;
+
+  const u=new SpeechSynthesisUtterance(speakingQueue[queueIndex++]);
+  u.lang="en-US";
+  u.rate=0.9;
+  u.pitch=voiceSelect.value==="female"?1.05:0.9;
+
+  const voice=getSelectedVoice();
+  if(voice) u.voice=voice;
+
+  u.onend=playNext;
+  u.onerror=playNext;
+
+  window.speechSynthesis.speak(u);
 }
 
 function playPractice(rate) {
-  const text=currentLesson.expressions.map(x=>x[0]).join(". ");
+  const lesson=lessonForDay(day);
+  const text=lesson.expressions.map(x=>x[0]).join(". ");
   speak(text,rate);
 }
 
-function completeLesson() {
-  const key="dae_completed";
-  let days=JSON.parse(localStorage.getItem(key)||"[]");
-  if(!days.includes(day)) days.push(day);
-  localStorage.setItem(key,JSON.stringify(days));
-  completed=true;
-  document.getElementById("learnedText").textContent =
-  "You have completed "+days.length+" daily lessons. Keep going!";
-}
-
-renderExpressions();
-renderDialogue();
-renderQuiz();
-
-const completedDays=JSON.parse(localStorage.getItem("dae_completed")||"[]");
-document.getElementById("learnedText").textContent =
-"You have completed "+completedDays.length+" daily lessons. Keep going!";
+renderLesson();
 </script>
+
 </body>
 </html>
