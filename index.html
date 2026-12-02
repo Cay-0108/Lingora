@@ -1,246 +1,91 @@
-
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lingora - American English</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#173b35">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lingora">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Daily American English</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f6f2;color:#20332f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#173b35;color:white;padding:28px 22px 25px;border-radius:0 0 24px 24px}
-.brand{font-size:27px;font-weight:750;letter-spacing:1px}
-.sub{font-size:13px;color:#d0ded8;margin-top:7px}
-main{padding:20px;max-width:650px;margin:auto}
-h2{font-size:21px;margin:8px 0}
-.info{color:#65746d;font-size:14px;margin:8px 0 18px}
-.progress{height:7px;background:#e1e7e1;border-radius:10px;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0;background:#4c8875}
-.card{background:white;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 2px 12px #20332f0b}
-.num{font-size:12px;color:#789087}
-.en{font-size:19px;font-weight:650;margin:10px 0;line-height:1.4}
-.cn{font-size:15px;color:#52645d;margin-bottom:8px}
-.scene{font-size:12px;color:#87938d;margin-bottom:12px}
-button{border:0;border-radius:10px;padding:11px 14px;font-size:14px;background:#e8f0eb;color:#234d40;margin:3px;cursor:pointer}
-button.primary{background:#1e5948;color:white}
-button.done{background:#d9eee2;color:#236345}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-footer{text-align:center;color:#87938d;font-size:12px;padding:25px}
+body{margin:0;background:#f5f6fa;color:#222;font-family:Arial,sans-serif}
+header{background:#173b68;color:white;padding:25px 20px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:9px 0 0;font-size:14px}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:white;border-radius:15px;padding:20px;margin-bottom:15px;box-shadow:0 2px 10px #0000000d}
+.day{color:#5379a5;font-weight:bold;font-size:14px}
+h2{font-size:22px;margin:10px 0}
+.english{font-size:23px;font-weight:bold;margin:15px 0}
+.chinese{color:#777;font-size:15px}
+button{border:0;border-radius:10px;padding:13px 18px;background:#173b68;color:white;font-size:15px;margin:5px 5px 5px 0}
+button.secondary{background:#e8edf4;color:#173b68}
+nav{display:flex;justify-content:space-between;gap:8px}
+nav button{flex:1}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">Lingora</div>
-  <div class="sub">DAILY AMERICAN ENGLISH · 每天学会地道美式英语</div>
+<h1>Daily American English</h1>
+<p>Speak Natural American English Every Day</p>
 </header>
 <main>
-  <h2 id="dayTitle">Today's Lesson</h2>
-  <div class="info" id="dateText"></div>
-  <div class="info" id="countText">今日学习进度：0 / 10</div>
-  <div class="progress"><div class="bar" id="progressBar"></div></div>
-  <div id="lessons"></div>
-  <button class="primary" onclick="resetToday()">重新开始今天的课程</button>
+<div class="card">
+<div class="day" id="day">DAY 1</div>
+<h2 id="title">Greetings & Daily Conversation</h2>
+<p class="chinese" id="intro">每天学习最常用、最地道的美国英语。</p>
+</div>
+<div class="card">
+<div class="english" id="sentence">How's it going?</div>
+<p class="chinese" id="meaning">最近怎么样？</p>
+<button onclick="speak('sentence')">🔊 Listen</button>
+<button class="secondary" onclick="speak('sentence')">Repeat</button>
+</div>
+<div class="card">
+<b>Natural Response</b>
+<div class="english" id="response">Pretty good. How about you?</div>
+<p class="chinese" id="responseMeaning">挺好的，你呢？</p>
+<button onclick="speak('response')">🔊 Listen</button>
+</div>
+<div class="card">
+<b>Today's Practice</b>
+<p id="practice">Try saying both sentences out loud three times.</p>
+</div>
+<nav>
+<button class="secondary" onclick="changeDay(-1)">Previous</button>
+<button onclick="changeDay(1)">Next Day</button>
+</nav>
 </main>
-<footer>Lingora · Learn American English Every Day</footer>
-
 <script>
-const courses = [
-[
-["How's it going?","最近怎么样？","日常打招呼"],
-["I'm doing pretty well.","我最近挺好的。","回应问候"],
-["What have you been up to?","你最近在忙什么？","朋友聊天"],
-["Not much, just relaxing.","没什么特别的，就是休息一下。","日常聊天"],
-["It's been a while!","好久不见！","遇见老朋友"],
-["Good to see you.","很高兴见到你。","见面寒暄"],
-["How was your weekend?","你周末过得怎么样？","办公室聊天"],
-["It was really nice.","过得挺不错的。","回应问题"],
-["Take care!","保重！","告别"],
-["See you around.","回头见。","日常告别"]
-],
-[
-["Could I see the menu?","我可以看一下菜单吗？","餐厅点餐"],
-["I'd like a glass of water.","我想要一杯水。","点饮料"],
-["What do you recommend?","你有什么推荐？","询问推荐"],
-["I'll have the chicken.","我要鸡肉。","点菜"],
-["Can I get this to go?","这个可以打包吗？","外带"],
-["Could we get the check?","可以结账了吗？","餐厅结账"],
-["No onions, please.","请不要放洋葱。","提出要求"],
-["I'm ready to order.","我准备好点餐了。","点餐"],
-["This is delicious.","这个很好吃。","评价食物"],
-["Could I have a little more?","可以再给我一点吗？","追加食物"]
-],
-[
-["How much is this?","这个多少钱？","购物询价"],
-["Do you have this in a larger size?","这个有大一点的尺码吗？","买衣服"],
-["Can I try it on?","我可以试穿吗？","试衣服"],
-["Where is the fitting room?","试衣间在哪里？","商店购物"],
-["I'm just looking, thanks.","我只是随便看看，谢谢。","店员询问时"],
-["That's a little too expensive.","这个有点贵。","谈价格"],
-["Do you have anything cheaper?","有便宜一点的吗？","询问价格"],
-["Can I pay by card?","我可以刷卡吗？","付款"],
-["I'd like to return this.","我想退掉这个。","退货"],
-["Can I get a receipt?","可以给我收据吗？","付款后"]
-],
-[
-["I have an appointment.","我有预约。","看医生"],
-["I've been feeling sick.","我最近感觉不舒服。","描述身体状况"],
-["My throat hurts.","我喉咙疼。","描述症状"],
-["I have a headache.","我头疼。","描述症状"],
-["How long will it take?","大概需要多长时间？","询问时间"],
-["Do I need a prescription?","我需要处方吗？","询问医生"],
-["Where is the nearest pharmacy?","最近的药房在哪里？","找药房"],
-["I'd like to make an appointment.","我想预约。","预约看诊"],
-["Could you say that again?","你可以再说一遍吗？","听不清楚"],
-["Thank you for your help.","谢谢你的帮助。","礼貌表达"]
-],
-[
-["I'm on my way.","我正在路上。","出门途中"],
-["I'll be there in ten minutes.","我十分钟后到。","告知到达时间"],
-["Could you give me a ride?","你能载我一程吗？","请求搭车"],
-["Where should I park?","我应该停在哪里？","停车"],
-["I'll be right back.","我马上回来。","短暂离开"],
-["I'm running a little late.","我稍微晚一点。","告知迟到"],
-["The traffic is terrible.","交通太糟糕了。","堵车"],
-["Could you drop me off here?","可以在这里让我下车吗？","打车"],
-["I'm almost there.","我快到了。","告知位置"],
-["Have a safe drive.","开车注意安全。","告别"]
-],
-[
-["What do you do for a living?","你是做什么工作的？","认识新朋友"],
-["Where are you from?","你来自哪里？","初次见面"],
-["I've lived here for years.","我在这里住了很多年。","介绍居住情况"],
-["That sounds interesting.","听起来很有意思。","聊天回应"],
-["I totally agree.","我完全同意。","表达观点"],
-["I'm not sure about that.","我对此不太确定。","表达不同意见"],
-["Let me think about it.","让我想一想。","考虑事情"],
-["That's a good point.","你说得有道理。","回应观点"],
-["It depends.","这要看情况。","表达不确定"],
-["I know what you mean.","我明白你的意思。","表示理解"]
-],
-[
-["Could you help me?","你能帮帮我吗？","请求帮助"],
-["I'm looking for this address.","我在找这个地址。","问路"],
-["Is it within walking distance?","走路能到吗？","询问距离"],
-["Turn left at the next street.","在下一条街左转。","指路"],
-["Go straight ahead.","一直往前走。","指路"],
-["Is there a restroom nearby?","附近有洗手间吗？","寻找设施"],
-["I think I'm lost.","我想我迷路了。","问路"],
-["Could you speak more slowly?","你可以说慢一点吗？","英语交流"],
-["I didn't catch that.","我刚才没听清。","沟通"],
-["Could you write it down?","你可以把它写下来吗？","请求重复"]
-],
-[
-["Would you like some coffee?","你想喝点咖啡吗？","招待客人"],
-["Make yourself at home.","别客气，就像在自己家一样。","招待客人"],
-["Can I get you anything?","需要我给你拿点什么吗？","招待客人"],
-["Thanks for having me.","谢谢你的招待。","做客"],
-["I had a great time.","我今天过得很愉快。","聚会结束"],
-["It was nice meeting you.","很高兴认识你。","初次见面"],
-["I should get going.","我该走了。","告辞"],
-["Let's keep in touch.","我们保持联系。","告别"],
-["Come over anytime.","随时欢迎你来。","邀请"],
-["Thanks for everything.","谢谢你做的一切。","表达感谢"]
-],
-[
-["Could you turn it down?","你能把声音调小一点吗？","日常请求"],
-["Would you mind waiting a moment?","你介意稍等一下吗？","礼貌请求"],
-["I appreciate it.","我很感激。","表达感谢"],
-["No worries.","没关系，别担心。","回应道歉"],
-["That's totally fine.","完全没问题。","表示接受"],
-["I'll take care of it.","我来处理。","工作生活"],
-["Let me check.","让我确认一下。","回应询问"],
-["I'll get back to you.","我稍后回复你。","工作沟通"],
-["Sounds good to me.","我觉得不错。","表示赞同"],
-["Have a wonderful day!","祝你今天愉快！","日常告别"]
-],
-[
-["What time does it open?","几点开门？","询问营业时间"],
-["Is this seat taken?","这个座位有人吗？","公共场合"],
-["Could you take a picture of us?","可以帮我们拍张照片吗？","旅游"],
-["The weather is beautiful today.","今天天气真好。","闲聊"],
-["I'm looking forward to it.","我很期待。","表达期待"],
-["That makes sense.","这说得通。","表示理解"],
-["I haven't decided yet.","我还没决定。","表达犹豫"],
-["Let's figure it out.","我们一起想办法。","解决问题"],
-["It slipped my mind.","我一时忘记了。","解释忘事"],
-["See you next time!","下次见！","告别"]
-]
+const lessons=[
+["Greetings & Daily Conversation","How's it going?","最近怎么样？","Pretty good. How about you?","挺好的，你呢？"],
+["Meeting Someone","Nice to meet you.","很高兴认识你。","Nice to meet you, too.","我也很高兴认识你。"],
+["At a Coffee Shop","Can I get a coffee?","我可以要一杯咖啡吗？","Sure. What size?","当然，要什么杯型？"],
+["Ordering Food","I'd like to order, please.","我想点餐。","Of course. What can I get you?","当然，您想要什么？"],
+["Asking for Help","Could you help me?","你能帮我一下吗？","Sure. What do you need?","当然，你需要什么？"],
+["Making Plans","Are you free tomorrow?","你明天有空吗？","Yeah, what's up?","有啊，怎么了？"],
+["Saying Goodbye","I've gotta go.","我得走了。","All right. See you later!","好的，回头见！"]
 ];
-
-const today = new Date();
-const start = new Date(2026,11,1);
-const days = Math.max(0,Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000));
-const courseIndex = days % courses.length;
-const lesson = courses[courseIndex];
-const dateKey = today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate();
-const storageKey = "lingora-progress-"+dateKey;
-let completed = JSON.parse(localStorage.getItem(storageKey)||"[]");
-
-document.getElementById("dayTitle").textContent="第 "+(courseIndex+1)+" 天 · 每日美式英语";
-document.getElementById("dateText").textContent=today.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric"});
-const container=document.getElementById("lessons");
-
-function render(){
-container.innerHTML="";
-lesson.forEach((item,i)=>{
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=`
-<div class="num">LESSON ${String(i+1).padStart(2,"0")}</div>
-<div class="en">${item[0]}</div>
-<div class="cn">${item[1]}</div>
-<div class="scene">使用场景：${item[2]}</div>
-<div class="actions">
-<button onclick="speak(${i},'female')">女声朗读</button>
-<button onclick="speak(${i},'male')">男声朗读</button>
-<button class="${completed.includes(i)?'done':'primary'}" onclick="toggleDone(${i})">${completed.includes(i)?"已学会 ✓":"标记已学会"}</button>
-</div>`;
-container.appendChild(card);
-});
-updateProgress();
-}
-function updateProgress(){
-document.getElementById("countText").textContent="今日学习进度："+completed.length+" / 10";
-document.getElementById("progressBar").style.width=(completed.length*10)+"%";
-}
-function toggleDone(i){
-if(completed.includes(i)){completed=completed.filter(x=>x!==i)}
-else{completed.push(i)}
-localStorage.setItem(storageKey,JSON.stringify(completed));
-render();
-}
-function speak(i,gender){
-if(!("speechSynthesis" in window)){alert("当前浏览器不支持语音朗读");return}
+let day=1;
+function speak(id){
+let text=document.getElementById(id).textContent;
+let u=new SpeechSynthesisUtterance(text);
+u.lang="en-US";
+u.rate=0.9;
 speechSynthesis.cancel();
-const msg=new SpeechSynthesisUtterance(lesson[i][0]);
-msg.lang="en-US";
-msg.rate=0.88;
-const voices=speechSynthesis.getVoices();
-const preferred=gender==="female"
-?["Samantha","Ava","Jenny","Aria"]
-:["Daniel","Alex","Fred","Guy"];
-let voice=voices.find(v=>preferred.some(n=>v.name.toLowerCase().includes(n.toLowerCase()))&&v.lang.startsWith("en"));
-if(!voice)voice=voices.find(v=>v.lang==="en-US");
-if(voice)msg.voice=voice;
-speechSynthesis.speak(msg);
+speechSynthesis.speak(u);
 }
-function resetToday(){
-if(confirm("确定要清除今天的学习进度吗？")){
-completed=[];
-localStorage.removeItem(storageKey);
-render();
+function showDay(){
+let l=lessons[(day-1)%lessons.length];
+document.getElementById("day").textContent="DAY "+day;
+document.getElementById("title").textContent=l[0];
+document.getElementById("sentence").textContent=l[1];
+document.getElementById("meaning").textContent=l[2];
+document.getElementById("response").textContent=l[3];
+document.getElementById("responseMeaning").textContent=l[4];
 }
-}
-render();
-
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(console.error);
-});
+function changeDay(n){
+day=Math.max(1,Math.min(365,day+n));
+showDay();
 }
 </script>
 </body>
