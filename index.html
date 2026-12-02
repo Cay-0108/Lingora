@@ -4,91 +4,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b68">
+<meta name="theme-color" content="#172B4D">
 <title>Daily American English</title>
 <style>
+:root{
+--navy:#172B4D;
+--cream:#F4F3EF;
+--gold:#E9E2D3;
+--green:#DCE8E4;
+--white:#FFFFFF;
+--text:#283244;
+--muted:#77808D;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#202938;font-family:Arial,sans-serif}
-header{background:#173b68;color:white;text-align:center;padding:25px 15px}
-header h1{font-size:24px;margin:0}
-header p{font-size:13px;margin:8px 0 0}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 9px #0000000c}
-h2{font-size:20px;margin:8px 0}
-h3{font-size:17px;margin:8px 0}
-.small{color:#718096;font-size:13px}
-.english{font-size:19px;font-weight:bold;margin:8px 0}
-.chinese{font-size:14px;color:#657084;margin:5px 0 12px}
-.item{border-bottom:1px solid #edf0f4;padding:12px 0}
+body{
+margin:0;
+background:var(--cream);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+header{
+background:var(--navy);
+color:white;
+padding:30px 20px 26px;
+}
+.header-inner{max-width:650px;margin:auto}
+.brand{font-size:12px;letter-spacing:2px;opacity:.8}
+header h1{font-size:26px;margin:13px 0 7px}
+header p{font-size:13px;color:#D7E2F1;margin:0}
+main{max-width:650px;margin:auto;padding:18px 15px 35px}
+.card{
+background:white;
+border-radius:17px;
+padding:19px;
+margin-bottom:15px;
+box-shadow:0 3px 14px #172b4d0b;
+}
+h2{font-size:21px;margin:8px 0}
+h3{font-size:16px;margin:0 0 14px;color:var(--navy)}
+.small{font-size:12px;color:var(--muted)}
+.day-label{
+display:inline-block;
+background:var(--gold);
+color:#64543B;
+padding:7px 12px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
+}
+.progress{
+height:7px;
+background:#E9EBEE;
+border-radius:10px;
+overflow:hidden;
+margin-top:15px;
+}
+.progress div{
+height:100%;
+background:#B69B6B;
+width:0;
+transition:width .3s;
+}
+.english{
+font-size:19px;
+font-weight:650;
+color:var(--navy);
+margin:8px 0;
+}
+.chinese{font-size:14px;color:var(--muted);margin:5px 0 10px}
+.item{padding:13px 0;border-bottom:1px solid #F0F0ED}
 .item:last-child{border:0}
-button,select{border:0;border-radius:9px;padding:11px 14px;font-size:14px}
-button{background:#173b68;color:white;margin:4px 3px 4px 0}
-.secondary{background:#e8edf5;color:#173b68}
-input{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:9px;font-size:16px}
-nav{display:flex;gap:8px;margin-bottom:14px}
-nav button{flex:1}
-.progress{height:8px;background:#e7ebf1;border-radius:9px;overflow:hidden}
-.progress div{height:100%;background:#4d83ba;width:0}
-#question{font-size:17px;font-weight:bold}
+button,select{
+border:0;
+border-radius:10px;
+padding:11px 15px;
+font-size:13px;
+cursor:pointer;
+}
+button{background:var(--navy);color:white;margin:4px 3px 4px 0}
+.secondary{background:#ECE9E1;color:#51452F}
+.gold-card{background:var(--gold)}
+.green-card{background:var(--green)}
+nav{display:flex;gap:9px;margin-bottom:15px}
+nav button{flex:1;padding:13px}
+select{
+background:#F1F2F4;
+color:var(--navy);
+width:100%;
+}
+.quiz-answer{
+display:block;
+width:100%;
+text-align:left;
+margin:8px 0;
+background:#F1F2F4;
+color:var(--navy);
+}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
 </style>
 </head>
 <body>
 <header>
+<div class="header-inner">
+<div class="brand">YOUR DAILY ENGLISH PRACTICE</div>
 <h1>Daily American English</h1>
-<p>15 Minutes of Natural American English Every Day</p>
+<p>Speak Naturally. Every Day.</p>
+</div>
 </header>
+
 <main>
 <div class="card">
-<div class="small" id="day">DAY 1 / 365</div>
+<span class="day-label" id="day">DAY 1 / 365</span>
 <h2 id="topic">Greetings & Introductions</h2>
-<p class="small">Today's lesson · 15 minutes</p>
+<p class="small">Your 15-minute daily lesson</p>
 <div class="progress"><div id="progress"></div></div>
 <p class="small" id="progressText">0 of 365 days completed</p>
 </div>
 
 <nav>
-<button class="secondary" onclick="changeDay(-1)">Previous</button>
-<button onclick="changeDay(1)">Next Day</button>
+<button class="secondary" onclick="changeDay(-1)">← Previous</button>
+<button onclick="changeDay(1)">Next Day →</button>
 </nav>
 
 <div class="card">
-<h3>1. Today's Expressions</h3>
+<h3>01 · Today's Expressions</h3>
 <div id="expressions"></div>
 </div>
 
 <div class="card">
-<h3>2. Natural Conversation</h3>
+<h3>02 · Natural Conversation</h3>
 <div id="conversation"></div>
 </div>
 
-<div class="card">
-<h3>3. Listening & Speaking</h3>
-<p class="small">Choose a voice and listen to today's English.</p>
+<div class="card green-card">
+<h3>03 · Listening & Speaking</h3>
+<p class="small">Choose an available American English voice.</p>
 <select id="voice"></select>
-<p><button onclick="setRate(0.75)">Slow</button>
-<button onclick="setRate(1)">Normal</button></p>
-<button onclick="playAll()">Listen to All</button>
+<p>
+<button class="secondary" onclick="setRate(.75)">Slow</button>
+<button class="secondary" onclick="setRate(1)">Normal</button>
+</p>
+<button onclick="playAll()">▶ Listen to All</button>
 </div>
 
-<div class="card">
-<h3>4. Speaking Practice</h3>
-<p id="prompt">Read the English expressions aloud three times.</p>
+<div class="card gold-card">
+<h3>04 · Speaking Practice</h3>
+<p id="prompt">Read today's expressions aloud three times.</p>
 <button onclick="speakText(document.getElementById('prompt').textContent)">Listen</button>
 </div>
 
 <div class="card">
-<h3>5. Daily Quiz</h3>
+<h3>05 · Daily Quiz</h3>
 <p id="question"></p>
 <div id="answers"></div>
 <p id="result" class="small"></p>
 </div>
 
 <div class="card">
-<h3>6. Today's Progress</h3>
-<button onclick="completeDay()">Mark Day as Completed</button>
+<h3>06 · Learning Progress</h3>
+<button onclick="completeDay()">✓ Mark as Completed</button>
 <p class="small" id="completed"></p>
 </div>
 </main>
+
+<footer>DAILY AMERICAN ENGLISH · LEARN A LITTLE EVERY DAY</footer>
 
 <script>
 const lessons=[
@@ -264,15 +345,16 @@ answers:["Take care!","Take you!","Care take!"],correct:0
 }
 ];
 
-let day=1,rate=1,completedDays=JSON.parse(localStorage.getItem("completedDays")||"[]");
+let day=1,rate=1;
+let completedDays=JSON.parse(localStorage.getItem("completedDays")||"[]");
 function getLesson(){return lessons[(day-1)%lessons.length]}
 function speakText(text){
 if(!("speechSynthesis" in window)){alert("Speech is not supported.");return}
 speechSynthesis.cancel();
 let u=new SpeechSynthesisUtterance(text);
 u.lang="en-US";u.rate=rate;
-let voices=speechSynthesis.getVoices();
-let chosen=voices.find(v=>v.name===document.getElementById("voice").value);
+let v=speechSynthesis.getVoices();
+let chosen=v.find(x=>x.name===document.getElementById("voice").value);
 if(chosen)u.voice=chosen;
 speechSynthesis.speak(u);
 }
@@ -283,10 +365,10 @@ document.getElementById("day").textContent="DAY "+day+" / 365";
 document.getElementById("topic").textContent=l.topic;
 document.getElementById("progress").style.width=(completedDays.length/365*100)+"%";
 document.getElementById("progressText").textContent=completedDays.length+" of 365 days completed";
-document.getElementById("expressions").innerHTML=l.expressions.map(x=>`<div class="item"><div class="english">${x[0]}</div><div class="chinese">${x[1]}</div><button onclick="speakText(${JSON.stringify(x[0])})">Listen</button></div>`).join("");
-document.getElementById("conversation").innerHTML=l.conversation.map(x=>`<div class="item"><b>${x[0]}</b><div class="english">${x[1]}</div><div class="chinese">${x[2]}</div><button onclick="speakText(${JSON.stringify(x[1])})">Listen</button></div>`).join("");
+document.getElementById("expressions").innerHTML=l.expressions.map(x=>`<div class="item"><div class="english">${x[0]}</div><div class="chinese">${x[1]}</div><button class="secondary" onclick="speakText(${JSON.stringify(x[0])})">▶ Listen</button></div>`).join("");
+document.getElementById("conversation").innerHTML=l.conversation.map(x=>`<div class="item"><b>${x[0]}</b><div class="english">${x[1]}</div><div class="chinese">${x[2]}</div><button class="secondary" onclick="speakText(${JSON.stringify(x[1])})">▶ Listen</button></div>`).join("");
 document.getElementById("question").textContent=l.question;
-document.getElementById("answers").innerHTML=l.answers.map((a,i)=>`<button class="secondary" onclick="answer(${i})">${a}</button>`).join("");
+document.getElementById("answers").innerHTML=l.answers.map((a,i)=>`<button class="quiz-answer" onclick="answer(${i})">${a}</button>`).join("");
 document.getElementById("result").textContent="";
 document.getElementById("completed").textContent=completedDays.includes(day)?"This day is completed.":"Not completed yet.";
 document.getElementById("prompt").textContent="Practice today's topic: "+l.topic+". Read each expression aloud.";
@@ -296,7 +378,10 @@ let l=getLesson();
 document.getElementById("result").textContent=i===l.correct?"Correct! Great job!":"Not quite. Try again!";
 }
 function completeDay(){
-if(!completedDays.includes(day)){completedDays.push(day);localStorage.setItem("completedDays",JSON.stringify(completedDays))}
+if(!completedDays.includes(day)){
+completedDays.push(day);
+localStorage.setItem("completedDays",JSON.stringify(completedDays));
+}
 showDay();
 }
 function changeDay(n){day=Math.max(1,Math.min(365,day+n));showDay()}
@@ -306,21 +391,25 @@ let texts=[...l.expressions.map(x=>x[0]),...l.conversation.map(x=>x[1])];
 let i=0;
 function next(){
 if(i>=texts.length)return;
-let u=new SpeechSynthesisUtterance(texts[i++]);u.lang="en-US";u.rate=rate;
-u.onend=next;speechSynthesis.speak(u);
+let u=new SpeechSynthesisUtterance(texts[i++]);
+u.lang="en-US";u.rate=rate;u.onend=next;
+speechSynthesis.speak(u);
 }
 speechSynthesis.cancel();next();
 }
 function loadVoices(){
-let v=speechSynthesis.getVoices();
-document.getElementById("voice").innerHTML="";
-v.filter(x=>x.lang==="en-US").forEach(x=>{
-let o=document.createElement("option");o.value=x.name;o.textContent=x.name;
-document.getElementById("voice").appendChild(o);
+let v=speechSynthesis.getVoices().filter(x=>x.lang==="en-US");
+let s=document.getElementById("voice");
+s.innerHTML="";
+v.forEach(x=>{
+let o=document.createElement("option");
+o.value=x.name;o.textContent=x.name;
+s.appendChild(o);
 });
 }
 if("speechSynthesis" in window){
-loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
+loadVoices();
+speechSynthesis.onvoiceschanged=loadVoices;
 }
 showDay();
 </script>
