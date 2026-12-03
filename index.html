@@ -392,25 +392,42 @@ function render(){
 }
 
 function speak(text,voiceType){
- if(!("speechSynthesis" in window)){
-  alert("Speech is not supported in this browser.");
+ if(!window.speechSynthesis){
+  alert("Your browser does not support speech.");
   return;
  }
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang="en-US";
- msg.rate=Number(document.getElementById("speed").value);
- const gender=voiceType||document.getElementById("gender").value;
- const voices=speechSynthesis.getVoices();
- const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith("en-us"));
- const femaleNames=/female|woman|samantha|victoria|karen|ava|allison|zira|susan/i;
- const maleNames=/male|man|daniel|david|alex|fred|tom/i;
- const preferred=candidates.find(v=>
-  gender==="female"?femaleNames.test(v.name):maleNames.test(v.name)
+
+ window.speechSynthesis.cancel();
+
+ const msg = new SpeechSynthesisUtterance(text);
+ msg.lang = "en-US";
+ msg.rate = Number(document.getElementById("speed").value);
+ msg.volume = 1;
+ msg.pitch = 1;
+
+ const gender = voiceType || document.getElementById("gender").value;
+ const voices = window.speechSynthesis.getVoices();
+
+ const americanVoices = voices.filter(v =>
+  v.lang.toLowerCase().replace("_","-") === "en-us"
  );
- if(preferred)msg.voice=preferred;
- else if(candidates.length)msg.voice=candidates[0];
- speechSynthesis.speak(msg);
+
+ const femalePattern = /samantha|victoria|karen|ava|allison|zira|susan|female/i;
+ const malePattern = /daniel|david|alex|fred|tom|male/i;
+
+ const preferred = americanVoices.find(v =>
+  gender === "female"
+   ? femalePattern.test(v.name)
+   : malePattern.test(v.name)
+ );
+
+ if(preferred){
+  msg.voice = preferred;
+ } else if(americanVoices.length > 0){
+  msg.voice = americanVoices[0];
+ }
+
+ window.speechSynthesis.speak(msg);
 }
 
 function speakAll(){
