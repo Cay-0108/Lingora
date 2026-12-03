@@ -8,103 +8,72 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Daily English">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23102D59'/%3E%3Ctext x='90' y='132' text-anchor='middle' font-size='120' font-family='Arial' font-weight='bold' fill='white'%3ED%3C/text%3E%3C/svg%3E">
 <title>Daily American English</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23102D59'/%3E%3Ctext x='90' y='130' text-anchor='middle' font-size='120' font-weight='bold' font-family='Arial' fill='white'%3ED%3C/text%3E%3C/svg%3E">
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
- background:#F2F5FA;
- color:#172B49;
+ background:#F1F4F9;
+ color:#18304F;
 }
 header{
- background:linear-gradient(135deg,#102D59,#174B83);
+ background:linear-gradient(140deg,#102D59,#1D518A);
  color:white;
- padding:30px 22px 28px;
- border-radius:0 0 26px 26px;
+ padding:27px 22px;
+ border-radius:0 0 25px 25px;
 }
 .logo{
- width:48px;height:48px;
+ width:55px;height:55px;
+ border-radius:15px;
  background:white;color:#102D59;
- border-radius:13px;
  display:flex;align-items:center;justify-content:center;
- font-size:36px;font-weight:800;
+ font-size:40px;font-weight:900;
 }
-header h1{font-size:23px;margin:16px 0 5px}
-header p{font-size:13px;color:#D8E5F7;margin:0}
-.container{padding:18px;max-width:650px;margin:auto}
+header h1{font-size:23px;margin:14px 0 5px}
+header p{font-size:13px;color:#D8E6F7;margin:0}
+.container{padding:17px;max-width:650px;margin:auto}
 .card{
  background:white;border-radius:17px;
  padding:19px;margin-bottom:15px;
  box-shadow:0 3px 13px #142c5010;
 }
 .label{
- color:#64809F;font-size:11px;
+ color:#6B829F;font-size:11px;
  font-weight:700;letter-spacing:1px;
- text-transform:uppercase;
 }
 h2{font-size:21px;margin:10px 0}
 h3{font-size:16px;margin:8px 0}
-.daybar{
- display:flex;align-items:center;
- justify-content:space-between;gap:8px;
-}
 button,select{
- border:0;border-radius:10px;
- padding:12px 15px;font-size:14px;
+ border:0;border-radius:11px;
+ padding:12px 14px;font-size:14px;
 }
 button{
  background:#173E70;color:white;
- font-weight:600;
- cursor:pointer;
+ font-weight:650;cursor:pointer;
 }
-button:active{opacity:.75}
-button.secondary{
- background:#E8EFF8;color:#173E70;
-}
-select{
- background:#EDF2F8;color:#173E70;
-}
-.progress{
- height:8px;background:#E6ECF4;
- border-radius:10px;overflow:hidden;margin-top:12px;
-}
-.progress div{
- height:100%;background:#2867A8;
- width:0%;transition:.3s;
-}
-.phrase{
- padding:13px 0;
- border-bottom:1px solid #EAF0F6;
-}
+button.secondary{background:#E8EFF8;color:#173E70}
+select{background:#EDF2F8;color:#173E70}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progress{height:8px;background:#E6ECF4;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:#2867A8;width:0%}
+.phrase{padding:13px 0;border-bottom:1px solid #EAF0F6}
 .phrase:last-child{border:0}
 .english{font-size:17px;font-weight:650;line-height:1.5}
 .chinese{font-size:13px;color:#74869B;margin-top:5px}
-.play{
- padding:8px 12px;
- margin-top:9px;
- font-size:12px;
-}
-.speaker{
- display:flex;gap:9px;align-items:center;
- flex-wrap:wrap;margin-top:12px;
-}
-.speaker select{flex:1;min-width:125px}
-.action{
- display:flex;gap:10px;margin-top:16px;
-}
+.play{padding:8px 12px;margin-top:9px;font-size:12px}
+.speaker{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.speaker select{flex:1;min-width:120px}
+.action{display:flex;gap:10px;margin-top:16px}
 .action button{flex:1}
-footer{
- text-align:center;color:#8A9AAF;
- font-size:11px;padding:20px;
-}
+footer{text-align:center;color:#8A9AAF;font-size:11px;padding:20px}
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">D</div>
  <h1>Daily American English</h1>
@@ -112,292 +81,201 @@ footer{
 </header>
 
 <main class="container">
-
- <section class="card">
-  <div class="daybar">
-   <div>
-    <div class="label">YOUR DAILY LESSON</div>
-    <h2 id="dayTitle">Day 1</h2>
-   </div>
-   <select id="daySelect" onchange="selectDay(this.value)"></select>
+<section class="card">
+ <div class="daybar">
+  <div>
+   <div class="label">YOUR DAILY LESSON</div>
+   <h2 id="dayTitle">Day 1</h2>
   </div>
-  <div class="progress">
-   <div id="progressBar"></div>
-  </div>
-  <p id="progressText" style="font-size:12px;color:#71839A">
-   0 of 365 lessons completed
-  </p>
- </section>
+  <select id="daySelect"></select>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <p id="progressText" style="font-size:12px;color:#71839A">0 of 365 lessons completed</p>
+</section>
 
- <section class="card">
-  <div class="label">TODAY'S TOPIC</div>
-  <h2 id="topic"></h2>
-  <p id="description" style="color:#687D96;font-size:14px;line-height:1.6"></p>
- </section>
+<section class="card">
+ <div class="label">TODAY'S TOPIC</div>
+ <h2 id="topic"></h2>
+ <p id="description" style="color:#687D96;font-size:14px;line-height:1.6"></p>
+</section>
 
- <section class="card">
-  <div class="label">USEFUL EXPRESSIONS</div>
-  <div id="phrases"></div>
- </section>
+<section class="card">
+ <div class="label">USEFUL EXPRESSIONS</div>
+ <div id="phrases"></div>
+</section>
 
- <section class="card">
-  <div class="label">DAILY CONVERSATION</div>
-  <h3 id="conversationTitle"></h3>
-  <div id="conversation"></div>
- </section>
+<section class="card">
+ <div class="label">DAILY CONVERSATION</div>
+ <h3 id="conversationTitle"></h3>
+ <div id="conversation"></div>
+</section>
 
- <section class="card">
-  <div class="label">LISTENING SETTINGS</div>
-  <div class="speaker">
-   <select id="gender">
-    <option value="female">Female voice</option>
-    <option value="male">Male voice</option>
-   </select>
-   <select id="speed">
-    <option value="0.8">Slow</option>
-    <option value="0.9" selected>Normal</option>
-    <option value="1">Natural</option>
-   </select>
-  </div>
-  <button style="width:100%;margin-top:13px"
-   onclick="speakAll()">▶ Listen to today's lesson</button>
- </section>
+<section class="card">
+ <div class="label">LISTENING SETTINGS</div>
+ <div class="speaker">
+  <select id="gender">
+   <option value="female">Female voice</option>
+   <option value="male">Male voice</option>
+  </select>
+  <select id="speed">
+   <option value="0.8">Slow</option>
+   <option value="0.9" selected>Normal</option>
+   <option value="1">Natural</option>
+  </select>
+ </div>
+ <button style="width:100%;margin-top:13px" id="listenAll">▶ Listen to today's lesson</button>
+</section>
 
- <section class="card">
-  <div class="label">DAILY PRACTICE</div>
-  <p style="font-size:14px;line-height:1.6">
-   Listen carefully. Repeat each sentence aloud.
-   Try to speak without reading.
-  </p>
-  <button id="completeBtn" style="width:100%"
-   onclick="completeLesson()">Mark lesson as completed ✓</button>
-  <div class="action">
-   <button class="secondary" onclick="previousDay()">← Previous</button>
-   <button onclick="nextDay()">Next lesson →</button>
-  </div>
- </section>
-
+<section class="card">
+ <div class="label">DAILY PRACTICE</div>
+ <p style="font-size:14px;line-height:1.6">Listen carefully. Repeat each sentence aloud. Try to speak without reading.</p>
+ <button id="completeBtn" style="width:100%">Mark lesson as completed ✓</button>
+ <div class="action">
+  <button class="secondary" id="previousBtn">← Previous</button>
+  <button id="nextBtn">Next lesson →</button>
+ </div>
+</section>
 </main>
 
-<footer>DAILY AMERICAN ENGLISH · VERSION 2.0</footer>
+<footer>DAILY AMERICAN ENGLISH · VERSION 3.0</footer>
 
 <script>
 const topics = [
-["Meeting People","meeting someone new","your name"],
-["Greetings","greeting a neighbor","a friendly hello"],
-["Coffee Shop","ordering coffee","a cup of coffee"],
-["Restaurant","ordering a meal","the menu"],
-["Shopping","buying something","the price"],
-["Supermarket","buying groceries","some fresh fruit"],
-["At Home","talking about home","a household item"],
-["Directions","finding a place","the nearest station"],
-["Transportation","taking a taxi","a ride downtown"],
-["Driving","talking about your car","a parking space"],
-["Weather","discussing the weather","today's forecast"],
-["Making Plans","making weekend plans","a time to meet"],
-["At Work","talking with coworkers","a work project"],
-["Telephone","making a phone call","an appointment"],
-["Doctor's Office","visiting a doctor","your symptoms"],
-["Pharmacy","buying medicine","a prescription"],
-["Hotel","checking into a hotel","your reservation"],
-["Airport","checking in for a flight","your boarding pass"],
-["Travel","planning a trip","a travel destination"],
-["At the Bank","visiting a bank","your bank account"],
-["Post Office","sending a package","a delivery address"],
-["Hair Salon","getting a haircut","a hairstyle"],
-["Clothing Store","buying clothes","a different size"],
-["Returning Items","returning a purchase","a refund"],
-["Neighbors","talking to neighbors","your neighborhood"],
-["Friends","spending time with friends","a weekend activity"],
-["Family","talking about family","family plans"],
-["School","talking about school","a class schedule"],
-["Learning English","practicing English","a new expression"],
-["Restaurant Problems","solving a dining problem","your order"],
-["Customer Service","asking for assistance","a service request"],
-["House Repairs","arranging a repair","a maintenance issue"],
-["Delivery","receiving a delivery","a package"],
-["Internet","discussing internet service","your connection"],
-["Fitness","talking about exercise","a workout"],
-["Free Time","discussing hobbies","your favorite hobby"],
-["Movies","talking about movies","a movie ticket"],
-["Sports","discussing sports","a favorite team"],
-["Invitations","inviting someone","a dinner invitation"],
-["Apologies","making an apology","a small mistake"],
-["Compliments","giving a compliment","something nice"],
-["Opinions","expressing an opinion","your point of view"],
-["Clarification","asking someone to repeat","a detail"],
-["Problems","explaining a problem","a difficult situation"],
-["Decisions","making a decision","your choice"],
-["Small Talk","making small talk","a conversation"],
-["Celebrations","planning a celebration","a special occasion"],
-["Moving","moving to a new home","your new address"],
-["Renting","talking to a landlord","a rental question"],
-["Utilities","discussing a utility bill","your monthly bill"],
-["Safety","asking about safety","a safety concern"],
-["Community","talking about local events","a community activity"],
-["Everyday Conversations","handling daily situations","a daily task"]
+"Meeting People","Greetings","Coffee Shop","Restaurant","Shopping",
+"Supermarket","At Home","Directions","Transportation","Driving",
+"Weather","Making Plans","At Work","Telephone","Doctor's Office",
+"Pharmacy","Hotel","Airport","Travel","Banking","Post Office",
+"Hair Salon","Clothing Store","Returning Items","Neighbors",
+"Friends","Family","School","Learning English","Restaurant Problems",
+"Customer Service","House Repairs","Delivery","Internet","Fitness",
+"Free Time","Movies","Sports","Invitations","Apologies","Compliments",
+"Opinions","Clarification","Everyday Problems","Making Decisions",
+"Small Talk","Celebrations","Moving","Renting","Utilities","Safety",
+"Community Events","Daily Life"
 ];
 
-const tasks = [
-"Starting a conversation",
-"Asking a question",
-"Making a polite request",
-"Giving an answer",
-"Explaining a situation",
-"Responding naturally",
-"Reviewing and speaking"
+const situations = [
+"meeting someone for the first time",
+"talking with an American friend",
+"asking for something politely",
+"answering a common question",
+"explaining a situation clearly",
+"making plans with someone",
+"reviewing and practicing a conversation"
 ];
 
-const patterns = [
+const lessons = [
 [
-"Hi! How's it going?",
-"Pretty good, thanks. How about you?",
-"Nice! I'm glad to hear that."
+["Hi! How's it going?","你好！最近怎么样？"],
+["Pretty good, thanks. How about you?","挺好的，谢谢。你呢？"],
+["I'm doing well. It's nice to see you.","我很好。很高兴见到你。"],
+["Nice to see you, too!","我也很高兴见到你！"]
 ],
 [
-"Excuse me, could you help me with something?",
-"Of course. What do you need?",
-"I'm looking for some information."
+["Excuse me, could you help me?","打扰一下，你能帮我吗？"],
+["Sure. What do you need?","当然。你需要什么？"],
+["I'm looking for a little information.","我想了解一些信息。"],
+["Of course. I'd be happy to help.","当然，我很乐意帮忙。"]
 ],
 [
-"Could I please have some help with this?",
-"Sure. I'd be happy to help.",
-"Thank you. I really appreciate it."
+["I'd like to ask you something.","我想问你一件事。"],
+["Sure. Go ahead.","当然，请说。"],
+["Could you tell me a little more?","你能再告诉我一些吗？"],
+["Absolutely. No problem.","当然，没问题。"]
 ],
 [
-"How are things going?",
-"Everything is going well, thank you.",
-"That's great to hear."
+["How was your day?","你今天过得怎么样？"],
+["It was pretty good, thanks.","挺好的，谢谢。"],
+["Did anything interesting happen?","发生什么有趣的事了吗？"],
+["Not really, just a normal day.","没有什么特别的，就是普通的一天。"]
 ],
 [
-"I'm having a little trouble with this.",
-"What's the problem?",
-"Let me explain."
+["I'm having a little trouble.","我遇到了一点麻烦。"],
+["What's going on?","怎么了？"],
+["Let me explain what's happening.","让我解释一下发生了什么。"],
+["I see. Let's figure it out.","我明白了。我们来想办法。"]
 ],
 [
-"That sounds good to me.",
-"Great! Let's do it that way.",
-"Perfect. Thanks for your help."
+["That sounds good to me.","我觉得不错。"],
+["Great! What time works for you?","太好了！你什么时候方便？"],
+["Anytime after three works for me.","三点以后我都可以。"],
+["Perfect. See you then!","太好了。到时候见！"]
 ],
 [
-"Could you tell me that one more time?",
-"Of course. No problem.",
-"Thanks. I understand now."
+["Could you say that one more time?","你能再说一遍吗？"],
+["Of course. No problem.","当然，没问题。"],
+["Thanks. I understand now.","谢谢，我现在明白了。"],
+["You're welcome!","不客气！"]
 ]
 ];
 
-const meanings = [
-["你好！最近怎么样？","挺好的，谢谢。你呢？","太好了！很高兴听到这个。"],
-["打扰一下，你能帮我一下吗？","当然。你需要什么？","我正在找一些信息。"],
-["请问能帮我一下吗？","当然。我很乐意帮忙。","谢谢你，非常感谢。"],
-["最近怎么样？","一切都很好，谢谢。","听你这么说真好。"],
-["这件事我遇到了一点麻烦。","是什么问题？","让我解释一下。"],
-["我觉得这样不错。","很好！我们就这样做。","太好了。谢谢你的帮助。"],
-["你能再说一遍吗？","当然，没问题。","谢谢，我现在明白了。"]
-];
-
-const descriptions = [
-"Practice natural greetings and introduce yourself in a simple, confident way.",
-"Learn how to ask questions clearly and politely in everyday situations.",
-"Practice making polite requests using common American English expressions.",
-"Learn to give short, natural answers without translating word by word.",
-"Practice explaining problems and describing everyday situations.",
-"Build confidence by responding naturally in real conversations.",
-"Review today's expressions and practice speaking aloud."
+const dayTasks = [
+"Starting a conversation",
+"Asking a question",
+"Making a polite request",
+"Giving a natural answer",
+"Explaining a problem",
+"Making plans",
+"Review and speaking practice"
 ];
 
 let currentDay = 1;
-let completed = JSON.parse(localStorage.getItem("dae_completed") || "[]");
+let completed = [];
 
-const startKey = "dae_start_date";
-if(!localStorage.getItem(startKey)){
- localStorage.setItem(startKey,new Date().toISOString().slice(0,10));
+try {
+ completed = JSON.parse(localStorage.getItem("dae_completed") || "[]");
+ if (!Array.isArray(completed)) completed = [];
+} catch(e) {
+ completed = [];
 }
 
-function getAutomaticDay(){
- const start = new Date(localStorage.getItem(startKey)+"T00:00:00");
- const now = new Date();
- const diff = Math.floor((now-start)/86400000);
- return Math.min(365,Math.max(1,diff+1));
+function getDay() {
+ const key = "dae_start_date";
+ let start = localStorage.getItem(key);
+
+ if (!start) {
+  start = new Date().toISOString().slice(0,10);
+  localStorage.setItem(key,start);
+ }
+
+ const first = new Date(start + "T00:00:00");
+ const today = new Date();
+ const difference = Math.floor((today-first)/86400000);
+
+ return Math.min(365,Math.max(1,difference+1));
 }
 
-function lessonData(day){
- const week = Math.floor((day-1)/7);
- const task = (day-1)%7;
- const topic = topics[week];
- const p = patterns[task];
- const m = meanings[task];
- const thing = topic[2];
+function getLesson(day) {
+ const topicIndex = Math.min(52,Math.floor((day-1)/7));
+ const taskIndex = (day-1)%7;
+ const topic = topics[topicIndex];
+ const base = lessons[taskIndex];
 
- let phrases = [
-  p[0],
-  p[1],
-  p[2],
-  "I'd like to know more about " + thing + "."
+ const extra = [
+  ["What do you think about this?","你怎么看这件事？"],
+  ["That makes sense to me.","我觉得有道理。"],
+  ["Thanks for letting me know.","谢谢你告诉我。"]
  ];
 
- let translations = [
-  m[0],m[1],m[2],
-  "我想进一步了解" + thing + "。"
- ];
-
- let dialogue = [
-  ["A",p[0]],["B",p[1]],["A",p[2]],
-  ["B","Sure. Let's talk about " + thing + "."]
- ];
+ const phrases = base.concat(extra.slice(0,1));
 
  return {
-  title:topic[0],
-  description:topic[1],
-  task:tasks[task],
-  phrases,translations,dialogue,
-  taskDescription:descriptions[task]
+  topic:topic,
+  situation:situations[taskIndex],
+  task:dayTasks[taskIndex],
+  phrases:phrases,
+  dialogue:base
  };
 }
 
-function render(){
- const data = lessonData(currentDay);
- document.getElementById("dayTitle").textContent="Day "+currentDay;
- document.getElementById("topic").textContent=data.title;
- document.getElementById("description").textContent=
-  "Situation: "+data.description+". "+data.taskDescription;
- document.getElementById("conversationTitle").textContent=data.task;
-
- document.getElementById("phrases").innerHTML=
- data.phrases.map((s,i)=>`
- <div class="phrase">
-  <div class="english">${s}</div>
-  <div class="chinese">${data.translations[i]}</div>
-  <button class="play" onclick="speak(${JSON.stringify(s)})">▶ Listen</button>
- </div>`).join("");
-
- document.getElementById("conversation").innerHTML=
- data.dialogue.map((line,i)=>`
- <div class="phrase">
-  <div class="label">${line[0]==="A"?"SPEAKER A":"SPEAKER B"}</div>
-  <div class="english">${line[1]}</div>
-  <button class="play" onclick="speak(${JSON.stringify(line[1])},${line[0]==="A"?"'female'":"'male'"})">▶ Listen</button>
- </div>`).join("");
-
- document.getElementById("progressBar").style.width=
-  (completed.length/365*100)+"%";
- document.getElementById("progressText").textContent=
-  completed.length+" of 365 lessons completed";
-
- const done=completed.includes(currentDay);
- document.getElementById("completeBtn").textContent=
-  done?"✓ Lesson completed":"Mark lesson as completed ✓";
-
- document.getElementById("daySelect").value=currentDay;
-}
-
-function speak(text,voiceType){
- if(!window.speechSynthesis){
-  alert("Your browser does not support speech.");
+function speak(text, preferredGender) {
+ if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+  alert("Speech is not supported in this browser.");
   return;
  }
 
- window.speechSynthesis.cancel();
+ const engine = window.speechSynthesis;
+ engine.cancel();
 
  const msg = new SpeechSynthesisUtterance(text);
  msg.lang = "en-US";
@@ -405,94 +283,208 @@ function speak(text,voiceType){
  msg.volume = 1;
  msg.pitch = 1;
 
- const gender = voiceType || document.getElementById("gender").value;
- const voices = window.speechSynthesis.getVoices();
+ const gender = preferredGender ||
+  document.getElementById("gender").value;
 
- const americanVoices = voices.filter(v =>
+ const voices = engine.getVoices();
+ const american = voices.filter(v =>
   v.lang.toLowerCase().replace("_","-") === "en-us"
  );
 
- const femalePattern = /samantha|victoria|karen|ava|allison|zira|susan|female/i;
- const malePattern = /daniel|david|alex|fred|tom|male/i;
+ const femaleNames =
+  /samantha|victoria|karen|ava|allison|zira|susan|female/i;
 
- const preferred = americanVoices.find(v =>
+ const maleNames =
+  /daniel|david|alex|fred|tom|male/i;
+
+ let voice = american.find(v =>
   gender === "female"
-   ? femalePattern.test(v.name)
-   : malePattern.test(v.name)
+   ? femaleNames.test(v.name)
+   : maleNames.test(v.name)
  );
 
- if(preferred){
-  msg.voice = preferred;
- } else if(americanVoices.length > 0){
-  msg.voice = americanVoices[0];
- }
+ if (!voice && american.length) voice = american[0];
+ if (voice) msg.voice = voice;
 
- window.speechSynthesis.speak(msg);
+ engine.speak(msg);
 }
 
-function speakAll(){
- const data=lessonData(currentDay);
- const all=[...data.phrases,...data.dialogue.map(x=>x[1])];
- let i=0;
- speechSynthesis.cancel();
- function next(){
-  if(i>=all.length)return;
-  const msg=new SpeechSynthesisUtterance(all[i++]);
-  msg.lang="en-US";
-  msg.rate=Number(document.getElementById("speed").value);
-  const voices=speechSynthesis.getVoices();
-  const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith("en-us"));
-  const gender=document.getElementById("gender").value;
-  const pattern=gender==="female"
-   ?/female|woman|samantha|victoria|karen|ava|allison|zira/i
-   :/male|man|daniel|david|alex|fred|tom/i;
-  const preferred=candidates.find(v=>pattern.test(v.name));
-  if(preferred)msg.voice=preferred;
-  else if(candidates.length)msg.voice=candidates[0];
-  msg.onend=next;
-  speechSynthesis.speak(msg);
+function speakAll() {
+ if (!window.speechSynthesis) return;
+
+ const data = getLesson(currentDay);
+ const queue = data.phrases.map(p=>p[0]);
+ const engine = window.speechSynthesis;
+
+ engine.cancel();
+
+ const gender = document.getElementById("gender").value;
+ const rate = Number(document.getElementById("speed").value);
+ const voices = engine.getVoices();
+ const american = voices.filter(v =>
+  v.lang.toLowerCase().replace("_","-") === "en-us"
+ );
+
+ const femaleNames =
+  /samantha|victoria|karen|ava|allison|zira|susan|female/i;
+ const maleNames =
+  /daniel|david|alex|fred|tom|male/i;
+
+ const preferred = american.find(v =>
+  gender === "female"
+   ? femaleNames.test(v.name)
+   : maleNames.test(v.name)
+ ) || american[0];
+
+ function playNext(index) {
+  if (index >= queue.length) return;
+
+  const msg = new SpeechSynthesisUtterance(queue[index]);
+  msg.lang = "en-US";
+  msg.rate = rate;
+  msg.volume = 1;
+  if (preferred) msg.voice = preferred;
+
+  msg.onend = function() {
+   playNext(index+1);
+  };
+
+  engine.speak(msg);
  }
- next();
+
+ playNext(0);
 }
 
-function completeLesson(){
- if(!completed.includes(currentDay)){
+function makeListenButton(text) {
+ const button = document.createElement("button");
+ button.className = "play";
+ button.type = "button";
+ button.textContent = "▶ Listen";
+
+ button.addEventListener("click",function() {
+  speak(text);
+ });
+
+ return button;
+}
+
+function render() {
+ const data = getLesson(currentDay);
+
+ document.getElementById("dayTitle").textContent =
+  "Day " + currentDay;
+
+ document.getElementById("topic").textContent =
+  data.topic;
+
+ document.getElementById("description").textContent =
+  "Situation: " + data.situation +
+  ". Today's practice: " + data.task + ".";
+
+ document.getElementById("conversationTitle").textContent =
+  data.task;
+
+ const phraseBox = document.getElementById("phrases");
+ phraseBox.replaceChildren();
+
+ data.phrases.forEach(function(item) {
+  const box = document.createElement("div");
+  box.className = "phrase";
+
+  const english = document.createElement("div");
+  english.className = "english";
+  english.textContent = item[0];
+
+  const chinese = document.createElement("div");
+  chinese.className = "chinese";
+  chinese.textContent = item[1];
+
+  box.append(english,chinese,makeListenButton(item[0]));
+  phraseBox.appendChild(box);
+ });
+
+ const conversation = document.getElementById("conversation");
+ conversation.replaceChildren();
+
+ data.dialogue.forEach(function(item,index) {
+  const box = document.createElement("div");
+  box.className = "phrase";
+
+  const speaker = document.createElement("div");
+  speaker.className = "label";
+  speaker.textContent = index%2===0 ? "SPEAKER A" : "SPEAKER B";
+
+  const english = document.createElement("div");
+  english.className = "english";
+  english.textContent = item[0];
+
+  const chinese = document.createElement("div");
+  chinese.className = "chinese";
+  chinese.textContent = item[1];
+
+  box.append(speaker,english,chinese,makeListenButton(item[0]));
+  conversation.appendChild(box);
+ });
+
+ document.getElementById("progressBar").style.width =
+  (completed.length/365*100)+"%";
+
+ document.getElementById("progressText").textContent =
+  completed.length+" of 365 lessons completed";
+
+ document.getElementById("completeBtn").textContent =
+  completed.includes(currentDay)
+   ? "✓ Lesson completed"
+   : "Mark lesson as completed ✓";
+
+ document.getElementById("daySelect").value = currentDay;
+}
+
+function changeDay(day) {
+ currentDay = Math.max(1,Math.min(365,Number(day)));
+ window.speechSynthesis && window.speechSynthesis.cancel();
+ render();
+}
+
+const daySelect = document.getElementById("daySelect");
+
+for(let i=1;i<=365;i++) {
+ const option = document.createElement("option");
+ option.value = i;
+ option.textContent = "Day "+i;
+ daySelect.appendChild(option);
+}
+
+daySelect.addEventListener("change",function() {
+ changeDay(this.value);
+});
+
+document.getElementById("listenAll").addEventListener("click",function() {
+ speakAll();
+});
+
+document.getElementById("previousBtn").addEventListener("click",function() {
+ changeDay(currentDay-1);
+});
+
+document.getElementById("nextBtn").addEventListener("click",function() {
+ changeDay(currentDay+1);
+});
+
+document.getElementById("completeBtn").addEventListener("click",function() {
+ if(!completed.includes(currentDay)) {
   completed.push(currentDay);
   completed.sort((a,b)=>a-b);
   localStorage.setItem("dae_completed",JSON.stringify(completed));
  }
  render();
-}
+});
 
-function selectDay(day){
- currentDay=Number(day);
- render();
-}
-
-function nextDay(){
- if(currentDay<365){
-  currentDay++;
-  render();
- }
-}
-
-function previousDay(){
- if(currentDay>1){
-  currentDay--;
-  render();
- }
-}
-
-const daySelect=document.getElementById("daySelect");
-for(let i=1;i<=365;i++){
- const option=document.createElement("option");
- option.value=i;
- option.textContent="Day "+i;
- daySelect.appendChild(option);
-}
-
-currentDay=getAutomaticDay();
+currentDay = getDay();
 render();
+
 </script>
+
 </body>
 </html>
+
