@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,7 +90,7 @@ footer{text-align:center;color:#8A9AAF;font-size:11px;padding:20px}
   <select id="daySelect"></select>
  </div>
  <div class="progress"><div id="progressBar"></div></div>
- <p id="progressText" style="font-size:12px;color:#71839A">0 of 365 lessons completed</p>
+ <p id="progressText" style="font-size:12px;color:#71839A"></p>
 </section>
 
 <section class="card">
@@ -119,9 +118,10 @@ footer{text-align:center;color:#8A9AAF;font-size:11px;padding:20px}
    <option value="male">Male voice</option>
   </select>
   <select id="speed">
-   <option value="0.8">Slow</option>
-   <option value="0.9" selected>Normal</option>
-   <option value="1">Natural</option>
+   <option value="0.5">Very slow 很慢</option>
+   <option value="0.7">Slow 慢速</option>
+   <option value="0.9" selected>Normal 正常</option>
+   <option value="1">Natural 自然</option>
   </select>
  </div>
  <button style="width:100%;margin-top:13px" id="listenAll">▶ Listen to today's lesson</button>
@@ -138,135 +138,107 @@ footer{text-align:center;color:#8A9AAF;font-size:11px;padding:20px}
 </section>
 </main>
 
-<footer>DAILY AMERICAN ENGLISH · VERSION 3.0</footer>
+<footer>DAILY AMERICAN ENGLISH · VERSION 5.0</footer>
 
 <script>
-const topics = [
-"Meeting People","Greetings","Coffee Shop","Restaurant","Shopping",
-"Supermarket","At Home","Directions","Transportation","Driving",
-"Weather","Making Plans","At Work","Telephone","Doctor's Office",
-"Pharmacy","Hotel","Airport","Travel","Banking","Post Office",
-"Hair Salon","Clothing Store","Returning Items","Neighbors",
-"Friends","Family","School","Learning English","Restaurant Problems",
-"Customer Service","House Repairs","Delivery","Internet","Fitness",
-"Free Time","Movies","Sports","Invitations","Apologies","Compliments",
-"Opinions","Clarification","Everyday Problems","Making Decisions",
-"Small Talk","Celebrations","Moving","Renting","Utilities","Safety",
-"Community Events","Daily Life"
+// 每天一行：["主题","英文|回答|中文|回答中文", ...]  新课程加在最后
+const LESSONS = [
+["打招呼", "Hey, how's it going?|Good. You?|最近咋样？|挺好，你呢？", "What's up?|Not much.|干嘛呢？|没啥。", "How are you doing?|Pretty good, thanks.|你好吗？|挺好的，谢谢。", "Good to see you!|You too!|见到你真好！|我也是！", "Have a good one!|Thanks, you too!|回见！|谢谢，你也是！"],
+["认识新朋友", "I'm Alex, by the way.|Nice to meet you.|对了，我叫 Alex。|很高兴认识你。", "Where are you from?|I'm from China.|你是哪里人？|我来自中国。", "How do you like it here?|I like it so far.|在这儿习惯吗？|目前挺喜欢。", "What do you do?|I'm a student.|你是做什么的？|我是学生。", "Can I get your number?|Sure, here you go.|能留个电话吗？|好啊，给你。"],
+["点咖啡", "What can I get you?|Can I get a latte?|想喝点什么？|来杯拿铁。", "What size?|Medium, please.|要多大杯？|中杯。", "Hot or iced?|Iced, please.|热的还是冰的？|冰的。", "Anything else?|That's it, thanks.|还要别的吗？|就这些。", "Name for the order?|It's Amy.|怎么称呼？|Amy。"],
+["快餐店", "For here or to go?|To go, please.|堂食还是带走？|带走。", "Do you want fries with that?|Sure, why not.|要配薯条吗？|行啊。", "Any sauce?|Ketchup, please.|要酱吗？|番茄酱。", "Is Pepsi okay?|Yeah, that's fine.|百事可以吗？|可以。", "You're all set.|Awesome, thanks.|好了。|太好了，谢谢。"],
+["超市结账", "Did you find everything okay?|Yep, thanks.|东西都找到了吗？|找到了。", "Do you need a bag?|No, I'm good.|要袋子吗？|不用了。", "Cash or card?|Card.|现金还是刷卡？|刷卡。", "Do you have a rewards card?|No, I don't.|有会员卡吗？|没有。", "Want your receipt?|Yes, please.|要小票吗？|要。"],
+["逛商店", "Can I help you find anything?|Just looking, thanks.|需要帮忙吗？|随便看看。", "What size are you?|I'm a small.|穿多大码？|小码。", "Want to try it on?|Yeah, where's the fitting room?|要试穿吗？|好，试衣间在哪？", "How does it fit?|It's a little big.|合身吗？|有点大。", "Are you getting it?|I'll think about it.|要买吗？|我再想想。"],
+["问路", "Are you lost?|Kind of. Where's the library?|迷路了？|有点，图书馆在哪？", "Is it far?|No, it's two blocks.|远吗？|不远，两个街区。", "Which way?|Go straight, then turn left.|往哪走？|直走再左转。", "Can I walk there?|Yeah, easy.|能走过去吗？|能，很方便。", "Got it?|Got it. Thanks!|明白了？|明白了，谢谢！"],
+["坐地铁", "Does this train go downtown?|Yeah, it does.|这车去市中心吗？|去的。", "Is this seat taken?|No, go ahead.|这有人吗？|没有，坐吧。", "Are you getting off?|Not yet. Go ahead.|你下车吗？|还不下，你先。", "Why are we stopped?|Not sure. Maybe a delay.|怎么停了？|不清楚，可能延误了。", "What's your stop?|The next one.|你哪站下？|下一站。"],
+["打车", "Are you Sam?|Yep, that's me.|是 Sam 吗？|对，是我。", "How's your day going?|Not bad. How about you?|今天怎么样？|还行，你呢？", "Is the temperature okay?|It's perfect.|温度行吗？|正好。", "Right here okay?|Yeah, this is great.|停这行吗？|行。", "Got all your stuff?|I think so. Thanks!|东西都拿了？|应该是，谢谢！"],
+["上课", "Is anyone sitting here?|Nope, it's all yours.|这有人吗？|没有，坐吧。", "Did you do the reading?|Most of it.|阅读做了吗？|看了大部分。", "What did I miss?|Not a lot.|我错过啥了？|没多少。", "Can I see your notes?|Sure, I'll send them.|能看下笔记吗？|行，发你。", "When's it due?|Friday night.|什么时候交？|周五晚上。"],
+["小组作业", "Want to be partners?|Sure, let's do it.|组个队？|好啊。", "When are you free?|After three.|什么时候有空？|三点后。", "Which part do you want?|I can do the slides.|你想做哪部分？|我做幻灯片。", "Does that work for you?|Works for me.|这样行吗？|我没问题。", "How's your part going?|Almost done.|你那部分咋样了？|快好了。"],
+["约饭", "Want to grab lunch?|I'm down.|一起吃午饭？|走啊。", "What are you in the mood for?|Anything's fine.|想吃啥？|都行。", "How about tacos?|Sounds good.|墨西哥卷怎么样？|不错。", "Meet at noon?|See you then.|中午见？|到时见。", "Can we do another day?|No problem.|能改天吗？|没问题。"],
+["餐厅", "How many?|Just two.|几位？|两位。", "Are you ready to order?|Can we have a minute?|可以点了吗？|再等一下。", "How is everything?|It's really good.|味道如何？|很好吃。", "Want a box?|Yes, please.|要打包盒吗？|要。", "One check or two?|Separate, please.|一起付还是分开？|分开。"],
+["天气", "Nice day, huh?|Yeah, it's gorgeous.|天气不错吧？|是啊，太好了。", "It's freezing out!|I know, right?|外面冻死了！|可不是嘛！", "Is it still raining?|Just a little.|还在下雨吗？|一点点。", "Do I need a jacket?|Yeah, bring one.|要穿外套吗？|带一件吧。", "Can you believe this snow?|It's crazy.|这雪也太大了吧？|太夸张了。"],
+["周末", "Any plans this weekend?|Not really.|周末有安排吗？|没啥。", "What did you do?|I just stayed in.|你干嘛了？|就宅着。", "How was the party?|It was a blast.|派对怎么样？|玩得超开心。", "Want to hang out Saturday?|I wish, but I can't.|周六出来玩？|想去但去不了。", "Did you sleep in?|Yeah, till eleven.|睡懒觉了？|睡到十一点。"],
+["打电话", "Is now a good time?|Yeah, what's up?|现在方便吗？|方便，怎么了？", "Can you hear me?|You're breaking up.|听得到吗？|断断续续的。", "Can I call you back?|Sure, no rush.|等会儿回你行吗？|行，不急。", "Who's this?|It's Amy from class.|哪位？|我是班上的 Amy。", "Is that everything?|Yep, that's all.|就这些事吗？|对，没了。"],
+["发消息约见面", "Where are you?|On my way.|你在哪？|在路上了。", "How long?|Like five minutes.|还要多久？|五分钟左右。", "Are you here yet?|Just got here.|到了没？|刚到。", "Running late, sorry!|All good.|抱歉要迟到了！|没事。", "Can you save me a seat?|You got it.|帮我占个座？|没问题。"],
+["请人帮忙", "Can you give me a hand?|Sure thing.|能搭把手吗？|当然。", "Mind if I borrow a pen?|Not at all.|借支笔行吗？|拿去吧。", "Could you take a picture?|Of course.|能帮拍张照吗？|可以啊。", "Can you hold the door?|Yep, got it.|帮扶下门？|好嘞。", "Thanks so much!|Don't worry about it.|太感谢了！|小事。"],
+["道歉", "Oh, sorry!|You're fine.|哎呀，抱歉！|没事。", "Did I wake you?|No, I was up.|吵醒你了？|没，我醒着。", "My bad.|No worries.|我的错。|没关系。", "Sorry I missed your text.|It's okay.|抱歉没看到消息。|没事。", "Are you mad?|No, we're good.|你生气了吗？|没有，没事了。"],
+["夸人", "I love your jacket!|Thanks! It's new.|外套真好看！|谢谢，新买的。", "You did great.|Aw, thank you.|你表现很棒。|哎呀，谢谢。", "Did you get a haircut?|Yeah, yesterday.|剪头发了？|对，昨天。", "This food is amazing.|I'm glad you like it.|太好吃了。|喜欢就好。", "Your English is really good.|Thanks, I'm working on it.|你英语很好。|谢谢，还在练。"],
+["租房", "Is the room still available?|Yes, it is.|房间还在吗？|在的。", "How much is rent?|It's twelve hundred a month.|房租多少？|每月 1200。", "Are utilities included?|Just water.|包水电吗？|只包水费。", "When can I see it?|How about tomorrow?|什么时候看房？|明天行吗？", "Do you smoke?|No, I don't.|你抽烟吗？|不抽。"],
+["室友", "Is this your milk?|Yeah, help yourself.|这是你的牛奶？|对，随便喝。", "Can you take out the trash?|I'll do it now.|能倒下垃圾吗？|马上去。", "Mind if a friend comes over?|That's cool.|朋友来行吗？|行啊。", "Is the music too loud?|A little, yeah.|音乐太吵吗？|有点。", "Are you using the bathroom?|Give me two minutes.|你在用卫生间吗？|等两分钟。"],
+["看病", "What brings you in?|I have a sore throat.|哪里不舒服？|嗓子疼。", "How long has it been?|About three days.|多久了？|三天左右。", "Any fever?|I don't think so.|发烧吗？|应该没有。", "Do you have insurance?|Yes, here's my card.|有保险吗？|有，这是卡。", "Any questions?|No, I think I'm good.|还有问题吗？|没有了。"],
+["药店", "Picking up?|Yes, for Amy Li.|取药吗？|对，Amy Li 的。", "Date of birth?|Can I write it down?|出生日期？|我写下来行吗？", "Have you taken this before?|No, first time.|以前用过吗？|第一次。", "Questions for the pharmacist?|Yes, how do I take it?|要问药剂师吗？|要，怎么服用？", "It'll be twenty minutes.|Okay, I'll wait.|要等二十分钟。|好，我等。"],
+["银行", "How can I help you?|I'd like to open an account.|办什么业务？|我想开户。", "Checking or savings?|Checking, please.|支票还是储蓄账户？|支票账户。", "Do you have your ID?|Here you go.|带证件了吗？|给你。", "Is there a monthly fee?|Not for students.|有月费吗？|学生免费。", "Are you all set?|Yes, thank you.|办好了吗？|好了，谢谢。"],
+["取快递", "Did my package come?|Let me check.|我的包裹到了吗？|我查一下。", "What's the name?|Amy Li.|什么名字？|Amy Li。", "Can you sign here?|Sure.|在这签字？|好。", "I'd like to return this.|Do you have the code?|我要退货。|有退货码吗？", "Need a label?|Yes, please.|要打标签吗？|要。"],
+["健身房", "Are you using this?|I've got one more set.|你还用吗？|还有一组。", "Can I work in?|Sure, go ahead.|能轮着用吗？|行。", "Can you spot me?|Yeah, I got you.|帮我保护一下？|好，有我呢。", "How often do you come?|A few times a week.|多久来一次？|一周几次。", "Good workout?|Yeah, I'm beat.|练得爽吗？|爽，累瘫了。"],
+["看电影", "Want to catch a movie?|Sure, what's playing?|看电影去？|好啊，有啥片？", "Seen it already?|Not yet.|看过了吗？|还没。", "Where do you want to sit?|In the middle.|想坐哪？|中间。", "Want some popcorn?|I'll split one with you.|要爆米花吗？|咱俩分一桶。", "What did you think?|It was okay.|觉得怎么样？|还行吧。"],
+["累和忙", "You look tired.|I didn't sleep much.|你看着很累。|没怎么睡。", "Busy week?|Super busy.|这周很忙？|忙疯了。", "How was your exam?|It was rough.|考得怎样？|好难。", "Hanging in there?|Trying to.|还撑得住吗？|尽量吧。", "Need a break?|Yeah, big time.|要歇会儿吗？|太需要了。"],
+["告别", "I've got to run.|Okay, see you.|我得走了。|好，回见。", "Heading out?|Yeah, it's getting late.|要走了？|嗯，不早了。", "See you tomorrow?|See you!|明天见？|明天见！", "Text me when you get home.|Will do.|到家发消息。|好的。", "Take care!|You too.|保重！|你也是。"],
+["图书馆", "Is this the quiet floor?|Yeah, keep it down.|这层要保持安静吗？|对，小声点。", "Can I check this out?|Sure, scan your ID.|这个能借吗？|可以，刷下学生证。", "When's it due back?|In two weeks.|什么时候还？|两周后。", "Is there a printer here?|Yeah, by the stairs.|这有打印机吗？|有，楼梯旁边。"],
+["打印", "Is the printer working?|I think it's jammed.|打印机能用吗？|好像卡纸了。", "How much per page?|Ten cents.|一页多少钱？|十美分。", "Color or black and white?|Black and white's fine.|彩色还是黑白？|黑白就行。", "Did yours come out?|Not yet.|你的打出来了吗？|还没。"],
+["找教授", "Do you have a minute?|Sure, come on in.|您有空吗？|有，进来吧。", "What's on your mind?|I have a question about the essay.|有什么事？|我想问论文的事。", "Does that make sense?|Yeah, that helps a lot.|听明白了吗？|明白了，很有帮助。", "Anything else I can do?|No, that's it. Thank you!|还需要帮什么？|没有了，谢谢！"],
+["请假和迟交", "Can I get an extension?|How much time do you need?|可以延期吗？|你需要多久？", "Are you feeling any better?|A little, thanks.|好点了吗？|好一点了，谢谢。", "Can you turn it in Monday?|Yes, I can do that.|周一能交吗？|可以。", "Did you get my email?|I did. You're fine.|收到我邮件了吗？|收到了，没事。"],
+["考试周", "Ready for the final?|Not even close.|期末准备好了吗？|差远了。", "Want to study together?|Yes, please.|一起复习？|太好了。", "How late are you staying?|Probably till midnight.|你待到几点？|大概半夜。", "How'd it go?|Better than I thought.|考得怎样？|比想象中好。"],
+["食堂", "Is the line always this long?|Only at noon.|队一直这么长吗？|只有中午。", "What's good today?|The pasta's not bad.|今天啥好吃？|意面还行。", "Can I sit here?|Sure, go for it.|能坐这吗？|坐吧。", "Are you done with that?|Yeah, you can take it.|这个吃完了吗？|吃完了，收走吧。"],
+["电脑出问题", "What's wrong with your laptop?|It keeps freezing.|电脑怎么了？|老是卡住。", "Did you try restarting it?|Twice already.|重启过吗？|两次了。", "Can you take a look?|Let me see.|能帮看看吗？|我看看。", "Is it working now?|Yes! You're a lifesaver.|好了吗？|好了！你救了我。"],
+["网络", "What's the Wi-Fi password?|It's on the fridge.|无线密码是什么？|贴在冰箱上。", "Is your internet down?|Yeah, since this morning.|你家断网了？|对，早上就断了。", "Can you send me the link?|Just sent it.|链接发我一下？|刚发了。", "Can you see my screen?|Yep, looks good.|能看到我屏幕吗？|能，很清楚。"],
+["手机", "Do you have a charger?|What kind do you need?|有充电器吗？|要哪种？", "Is your phone dying?|I'm at five percent.|手机快没电了？|只剩 5% 了。", "Can I plug in here?|Go ahead.|能在这充电吗？|充吧。", "Did you drop it?|Yeah, the screen cracked.|摔了？|对，屏幕裂了。"],
+["办手机套餐", "Looking for a new plan?|Yeah, something cheap.|想办新套餐？|对，便宜点的。", "How much data do you use?|Not that much.|流量用得多吗？|不太多。", "Do you want to keep your number?|Yes, please.|号码要保留吗？|要。", "Is there a contract?|No, it's month to month.|要签合约吗？|不用，按月付。"],
+["邮局", "What are we sending today?|I need to mail this.|办什么？|我要寄这个。", "Anything fragile inside?|No, just clothes.|有易碎品吗？|没有，只是衣服。", "How fast do you need it there?|Regular is fine.|要多快到？|普通的就行。", "Do you want tracking?|Yes, definitely.|要物流追踪吗？|一定要。"],
+["洗衣服", "Is this washer free?|I think so.|这台洗衣机没人用吧？|应该没有。", "Are these your clothes?|Oh, yes. Sorry!|这是你的衣服吗？|啊是的，抱歉！", "Got any quarters?|I only have two.|有 25 美分硬币吗？|只有两个。", "How long does the dryer take?|About an hour.|烘干要多久？|大约一小时。"],
+["报修", "What seems to be the problem?|The sink is leaking.|哪里坏了？|水槽漏水。", "When did it start?|Last night.|什么时候开始的？|昨晚。", "Can someone come today?|We'll try this afternoon.|今天能来人吗？|下午尽量。", "Is it okay if we let ourselves in?|Sure, that's fine.|我们自己开门进去行吗？|行。"],
+["邻居", "Are you new here?|Yeah, I just moved in.|你刚搬来？|对，刚搬进来。", "Which unit are you in?|Three B.|你住哪间？|3B。", "Need help with that box?|That'd be great.|箱子要帮忙吗？|太好了。", "Was that your dog barking?|Sorry about that.|是你的狗在叫吗？|不好意思。"],
+["忘带钥匙", "Are you locked out?|Yeah, I forgot my key.|被锁外面了？|对，忘带钥匙了。", "Is anyone home?|I don't think so.|家里有人吗？|应该没有。", "Want to wait at my place?|Are you sure? Thanks!|来我这等吗？|可以吗？谢谢！", "Did you call your roommate?|She's on her way.|给室友打电话了吗？|她在路上了。"],
+["丢东西", "Did you lose something?|My wallet. Have you seen it?|丢东西了？|钱包，看到没？", "What does it look like?|It's small and black.|什么样的？|黑色小钱包。", "Where did you last have it?|At the coffee shop.|最后在哪见过？|咖啡店。", "Is this yours?|Oh my gosh, yes!|这是你的吗？|天哪，是的！"],
+["理发", "How short do you want it?|Just a trim.|想剪多短？|稍微修一下。", "Same style as before?|Yeah, same thing.|还是原来的样式？|对。", "Want me to wash it first?|No, that's okay.|要先洗吗？|不用了。", "How's that look?|Looks great.|看看怎么样？|很好。"],
+["退换货", "What can I do for you?|I want to return this.|有什么事？|我想退货。", "Was something wrong with it?|It doesn't fit.|有问题吗？|尺寸不合适。", "Do you have the receipt?|It's on my phone.|有小票吗？|在手机里。", "Refund or exchange?|Refund, please.|退款还是换货？|退款。"],
+["客服电话", "Can I have your order number?|Sure, one second.|订单号是多少？|稍等。", "Can you hold for a moment?|Yeah, no problem.|请稍等可以吗？|可以。", "What happened with your order?|It never showed up.|订单怎么了？|一直没收到。", "Would you like a new one?|Yes, that works.|给您补发行吗？|行。"],
+["点餐出错", "Is something wrong?|I didn't order this.|有问题吗？|这不是我点的。", "What did you ask for?|The chicken sandwich.|您点的什么？|鸡肉三明治。", "Can I get you a new one?|That'd be great, thanks.|给您换一份？|好的，谢谢。", "Sorry about the wait.|It's all good.|让您久等了。|没关系。"],
+["付钱分账", "Who's paying?|It's on me.|谁付钱？|我请。", "Can I pay you back?|Sure, just send it later.|我回头还你？|行，之后转我。", "How much do I owe you?|Like twelve bucks.|我欠你多少？|大概 12 块。", "Is the tip included?|No, it's not.|含小费吗？|不含。"],
+["生日", "Is it your birthday?|Yeah, I'm so excited!|今天你生日？|对，好开心！", "Doing anything fun?|Just dinner with friends.|有啥好玩的安排？|和朋友吃个饭。", "Can you make it Friday?|I wouldn't miss it.|周五能来吗？|肯定来。", "Is this for me?|Open it!|给我的？|打开看看！"],
+["节日放假", "Going home for break?|No, I'm staying here.|放假回家吗？|不回，留在这。", "Got any holiday plans?|Just relaxing.|节日有安排吗？|就休息。", "When's your flight?|The twentieth.|哪天的航班？|二十号。", "Happy holidays!|You too! Enjoy your break.|节日快乐！|你也是！假期愉快。"],
+["机场", "Where are you flying to?|Chicago.|飞哪里？|芝加哥。", "Checking any bags?|Just a carry-on.|要托运吗？|只有随身行李。", "Window or aisle?|Window, please.|靠窗还是过道？|靠窗。", "Is the flight on time?|It's delayed an hour.|航班准点吗？|晚点一小时。"],
+["酒店", "Do you have a reservation?|Yes, under Li.|有预订吗？|有，姓 Li。", "Can I see your ID?|Here you go.|看下证件？|给您。", "What time is checkout?|Eleven a.m.|几点退房？|上午 11 点。", "Could I get more towels?|I'll send some up.|能多给几条毛巾吗？|马上送上去。"],
+["找兼职", "Are you hiring?|We are. Want to apply?|招人吗？|招，要申请吗？", "Can you work weekends?|Yes, I can.|周末能上班吗？|能。", "Have you done this before?|A little bit.|做过这个吗？|做过一点。", "When can you start?|Next week.|什么时候能开始？|下周。"],
+["上班", "Can you cover my shift?|Which day?|能帮我顶个班吗？|哪天？", "Are you on break?|Yeah, ten more minutes.|你在休息？|对，还有十分钟。", "Need help over there?|Yes, it's really busy.|需要帮忙吗？|要，太忙了。", "What time do you get off?|At six.|几点下班？|六点。"],
+["生病在家", "Are you okay?|I think I caught a cold.|你没事吧？|好像感冒了。", "Do you need anything?|Some soup would be nice.|需要什么吗？|想喝点汤。", "Did you take anything?|Not yet.|吃药了吗？|还没。", "Feeling better today?|Much better, thanks.|今天好点了？|好多了，谢谢。"],
+["想法和意见", "What do you think?|I like it.|你觉得呢？|我喜欢。", "Which one's better?|I'd go with the blue one.|哪个好？|我选蓝色的。", "Is this too much?|Nah, it's perfect.|会不会太夸张？|不会，正好。", "Do you agree?|Totally.|你同意吗？|完全同意。"],
+["没听懂", "Did you catch that?|Sorry, say that again?|听清了吗？|抱歉，再说一遍？", "Should I slow down?|Yes, please.|要我说慢点吗？|要，麻烦了。", "Do you know what I mean?|Not really.|懂我意思吗？|不太懂。", "Want me to spell it?|That'd help.|要我拼出来吗？|那太好了。"]
 ];
+const NAMES = ["Greetings", "Meeting People", "Coffee Shop", "Fast Food", "Supermarket", "Shopping", "Directions", "Subway", "Rideshare", "Class", "Group Project", "Lunch Plans", "Restaurant", "Weather", "Weekend", "Phone Calls", "Texting to Meet Up", "Asking for Help", "Apologies", "Compliments", "Renting", "Roommates", "Doctor's Office", "Pharmacy", "Banking", "Packages", "Gym", "Movies", "Tired and Busy", "Saying Goodbye", "Library", "Printing", "Office Hours", "Extensions", "Finals Week", "Dining Hall", "Computer Problems", "Internet", "Phone Battery", "Phone Plans", "Post Office", "Laundry", "Home Repairs", "Neighbors", "Locked Out", "Lost and Found", "Haircut", "Returns", "Customer Service", "Wrong Order", "Splitting the Bill", "Birthdays", "Holidays", "Airport", "Hotel", "Job Hunting", "At Work", "Sick at Home", "Opinions", "Clarification"];
 
-const situations = [
-"meeting someone for the first time",
-"talking with an American friend",
-"asking for something politely",
-"answering a common question",
-"explaining a situation clearly",
-"making plans with someone",
-"reviewing and practicing a conversation"
-];
-
-const lessons = [
-[
-["Hi! How's it going?","你好！最近怎么样？"],
-["Pretty good, thanks. How about you?","挺好的，谢谢。你呢？"],
-["I'm doing well. It's nice to see you.","我很好。很高兴见到你。"],
-["Nice to see you, too!","我也很高兴见到你！"]
-],
-[
-["Excuse me, could you help me?","打扰一下，你能帮我吗？"],
-["Sure. What do you need?","当然。你需要什么？"],
-["I'm looking for a little information.","我想了解一些信息。"],
-["Of course. I'd be happy to help.","当然，我很乐意帮忙。"]
-],
-[
-["I'd like to ask you something.","我想问你一件事。"],
-["Sure. Go ahead.","当然，请说。"],
-["Could you tell me a little more?","你能再告诉我一些吗？"],
-["Absolutely. No problem.","当然，没问题。"]
-],
-[
-["How was your day?","你今天过得怎么样？"],
-["It was pretty good, thanks.","挺好的，谢谢。"],
-["Did anything interesting happen?","发生什么有趣的事了吗？"],
-["Not really, just a normal day.","没有什么特别的，就是普通的一天。"]
-],
-[
-["I'm having a little trouble.","我遇到了一点麻烦。"],
-["What's going on?","怎么了？"],
-["Let me explain what's happening.","让我解释一下发生了什么。"],
-["I see. Let's figure it out.","我明白了。我们来想办法。"]
-],
-[
-["That sounds good to me.","我觉得不错。"],
-["Great! What time works for you?","太好了！你什么时候方便？"],
-["Anytime after three works for me.","三点以后我都可以。"],
-["Perfect. See you then!","太好了。到时候见！"]
-],
-[
-["Could you say that one more time?","你能再说一遍吗？"],
-["Of course. No problem.","当然，没问题。"],
-["Thanks. I understand now.","谢谢，我现在明白了。"],
-["You're welcome!","不客气！"]
-]
-];
-
-const dayTasks = [
-"Starting a conversation",
-"Asking a question",
-"Making a polite request",
-"Giving a natural answer",
-"Explaining a problem",
-"Making plans",
-"Review and speaking practice"
-];
-
+const TOTAL = LESSONS.length;
 let currentDay = 1;
 let completed = [];
 
 try {
  completed = JSON.parse(localStorage.getItem("dae_completed") || "[]");
  if (!Array.isArray(completed)) completed = [];
-} catch(e) {
- completed = [];
-}
+} catch(e) { completed = []; }
 
 function getDay() {
- const key = "dae_start_date";
- let start = localStorage.getItem(key);
-
- if (!start) {
-  start = new Date().toISOString().slice(0,10);
-  localStorage.setItem(key,start);
- }
-
- const first = new Date(start + "T00:00:00");
- const today = new Date();
- const difference = Math.floor((today-first)/86400000);
-
- return Math.min(365,Math.max(1,difference+1));
+ const now = new Date();
+ const todayNum = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ let start = null;
+ try {
+  start = localStorage.getItem("dae_start_date");
+  if (!start) {
+   start = new Date(todayNum).toISOString().slice(0,10);
+   localStorage.setItem("dae_start_date",start);
+  }
+ } catch(e) {}
+ const diff = start ? Math.round((todayNum-Date.parse(start))/86400000) : 0;
+ return Math.min(TOTAL,Math.max(1,diff+1));
 }
 
 function getLesson(day) {
- const topicIndex = Math.min(52,Math.floor((day-1)/7));
- const taskIndex = (day-1)%7;
- const topic = topics[topicIndex];
- const base = lessons[taskIndex];
-
- const extra = [
-  ["What do you think about this?","你怎么看这件事？"],
-  ["That makes sense to me.","我觉得有道理。"],
-  ["Thanks for letting me know.","谢谢你告诉我。"]
- ];
-
- const phrases = base.concat(extra.slice(0,1));
-
- return {
-  topic:topic,
-  situation:situations[taskIndex],
-  task:dayTasks[taskIndex],
-  phrases:phrases,
-  dialogue:base
- };
+ const pairs = LESSONS[day-1].slice(1);
+ const topic = NAMES[day-1];
+ const phrases = [];
+ pairs.forEach(function(p) {
+  const [a,b,az,bz] = p.split("|");
+  phrases.push([a,az],[b,bz]);
+ });
+ return {topic:topic, phrases:phrases.slice(0,4), dialogue:phrases.slice(4)};
 }
 
 function speak(text, preferredGender) {
@@ -296,7 +268,7 @@ function speak(text, preferredGender) {
   /samantha|victoria|karen|ava|allison|zira|susan|female/i;
 
  const maleNames =
-  /daniel|david|alex|fred|tom|male/i;
+  /daniel|david|alex|fred|tom|\bmale/i;
 
  let voice = american.find(v =>
   gender === "female"
@@ -314,7 +286,7 @@ function speakAll() {
  if (!window.speechSynthesis) return;
 
  const data = getLesson(currentDay);
- const queue = data.phrases.map(p=>p[0]);
+ const queue = data.phrases.concat(data.dialogue).map(p=>p[0]);
  const engine = window.speechSynthesis;
 
  engine.cancel();
@@ -329,7 +301,7 @@ function speakAll() {
  const femaleNames =
   /samantha|victoria|karen|ava|allison|zira|susan|female/i;
  const maleNames =
-  /daniel|david|alex|fred|tom|male/i;
+  /daniel|david|alex|fred|tom|\bmale/i;
 
  const preferred = american.find(v =>
   gender === "female"
@@ -379,11 +351,11 @@ function render() {
   data.topic;
 
  document.getElementById("description").textContent =
-  "Situation: " + data.situation +
-  ". Today's practice: " + data.task + ".";
+  "Situation: " + data.topic +
+  ". Today's practice: listen, repeat, and answer.";
 
  document.getElementById("conversationTitle").textContent =
-  data.task;
+  data.topic;
 
  const phraseBox = document.getElementById("phrases");
  phraseBox.replaceChildren();
@@ -428,10 +400,10 @@ function render() {
  });
 
  document.getElementById("progressBar").style.width =
-  (completed.length/365*100)+"%";
+  (completed.filter(d=>d<=TOTAL).length/TOTAL*100)+"%";
 
  document.getElementById("progressText").textContent =
-  completed.length+" of 365 lessons completed";
+  completed.filter(d=>d<=TOTAL).length+" of "+TOTAL+" lessons completed";
 
  document.getElementById("completeBtn").textContent =
   completed.includes(currentDay)
@@ -442,14 +414,14 @@ function render() {
 }
 
 function changeDay(day) {
- currentDay = Math.max(1,Math.min(365,Number(day)));
+ currentDay = Math.max(1,Math.min(TOTAL,Number(day)));
  window.speechSynthesis && window.speechSynthesis.cancel();
  render();
 }
 
 const daySelect = document.getElementById("daySelect");
 
-for(let i=1;i<=365;i++) {
+for(let i=1;i<=TOTAL;i++) {
  const option = document.createElement("option");
  option.value = i;
  option.textContent = "Day "+i;
