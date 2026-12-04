@@ -480,12 +480,113 @@ document.getElementById("completeBtn").addEventListener("click",function() {
  }
  render();
 });
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily English">
+<title>Daily American English</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;background:#f4f6fb;color:#1c2333;margin:0 auto;max-width:520px;padding:16px}
+h1{font-size:22px;margin:4px 0}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#2f5bea;color:#fff}
+button:disabled{opacity:.3}
+.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:18px}
+.line button{background:#e8edff;color:#2f5bea;padding:6px 10px}
+.zh{color:#6b7280;font-size:14px;display:none}
+.show .zh{display:block}
+#done{width:100%;margin-top:8px}
+small{color:#6b7280}
+</style>
+</head>
+<body>
+<h1>Daily American English</h1>
+<small id="stat"></small>
+<div class="nav"><button id="prev">‹ 前一天</button><b id="title"></b><button id="next">后一天 ›</button></div>
+<small>点 🔊 听发音；点卡片看中文。先自己说回答，再听。</small>
+<div id="list"></div>
+<button id="done"></button>
+<script>
+// 每天格式：[主题, 句子...]；每句："英文|回答|中文|回答中文"
+// 加新内容：在数组最后继续添加一天即可
+const L=[
+["打招呼","Hey, how's it going?|Good. You?|最近咋样？|挺好，你呢？","What's up?|Not much.|干嘛呢？|没啥。","How are you doing?|Pretty good, thanks.|你好吗？|挺好的，谢谢。","Good to see you!|You too!|见到你真好！|我也是！","Have a good one!|Thanks, you too!|回见！|谢谢，你也是！"],
+["认识新朋友","I'm Alex, by the way.|Nice to meet you.|对了，我叫 Alex。|很高兴认识你。","Where are you from?|I'm from China.|你是哪里人？|我来自中国。","How do you like it here?|I like it so far.|在这儿习惯吗？|目前挺喜欢。","What do you do?|I'm a student.|你是做什么的？|我是学生。","Can I get your number?|Sure, here you go.|能留个电话吗？|好啊，给你。"],
+["点咖啡","What can I get you?|Can I get a latte?|想喝点什么？|来杯拿铁。","What size?|Medium, please.|要多大杯？|中杯。","Hot or iced?|Iced, please.|热的还是冰的？|冰的。","Anything else?|That's it, thanks.|还要别的吗？|就这些。","Name for the order?|It's Amy.|怎么称呼？|Amy。"],
+["快餐店","For here or to go?|To go, please.|堂食还是带走？|带走。","Do you want fries with that?|Sure, why not.|要配薯条吗？|行啊。","Any sauce?|Ketchup, please.|要酱吗？|番茄酱。","Is Pepsi okay?|Yeah, that's fine.|百事可以吗？|可以。","You're all set.|Awesome, thanks.|好了。|太好了，谢谢。"],
+["超市结账","Did you find everything okay?|Yep, thanks.|东西都找到了吗？|找到了。","Do you need a bag?|No, I'm good.|要袋子吗？|不用了。","Cash or card?|Card.|现金还是刷卡？|刷卡。","Do you have a rewards card?|No, I don't.|有会员卡吗？|没有。","Want your receipt?|Yes, please.|要小票吗？|要。"],
+["逛商店","Can I help you find anything?|Just looking, thanks.|需要帮忙吗？|随便看看。","What size are you?|I'm a small.|穿多大码？|小码。","Want to try it on?|Yeah, where's the fitting room?|要试穿吗？|好，试衣间在哪？","How does it fit?|It's a little big.|合身吗？|有点大。","Are you getting it?|I'll think about it.|要买吗？|我再想想。"],
+["问路","Are you lost?|Kind of. Where's the library?|迷路了？|有点，图书馆在哪？","Is it far?|No, it's two blocks.|远吗？|不远，两个街区。","Which way?|Go straight, then turn left.|往哪走？|直走再左转。","Can I walk there?|Yeah, easy.|能走过去吗？|能，很方便。","Got it?|Got it. Thanks!|明白了？|明白了，谢谢！"],
+["坐地铁","Does this train go downtown?|Yeah, it does.|这车去市中心吗？|去的。","Is this seat taken?|No, go ahead.|这有人吗？|没有，坐吧。","Are you getting off?|Not yet. Go ahead.|你下车吗？|还不下，你先。","Why are we stopped?|Not sure. Maybe a delay.|怎么停了？|不清楚，可能延误了。","What's your stop?|The next one.|你哪站下？|下一站。"],
+["打车","Are you Sam?|Yep, that's me.|是 Sam 吗？|对，是我。","How's your day going?|Not bad. How about you?|今天怎么样？|还行，你呢？","Is the temperature okay?|It's perfect.|温度行吗？|正好。","Right here okay?|Yeah, this is great.|停这行吗？|行。","Got all your stuff?|I think so. Thanks!|东西都拿了？|应该是，谢谢！"],
+["上课","Is anyone sitting here?|Nope, it's all yours.|这有人吗？|没有，坐吧。","Did you do the reading?|Most of it.|阅读做了吗？|看了大部分。","What did I miss?|Not a lot.|我错过啥了？|没多少。","Can I see your notes?|Sure, I'll send them.|能看下笔记吗？|行，发你。","When's it due?|Friday night.|什么时候交？|周五晚上。"],
+["小组作业","Want to be partners?|Sure, let's do it.|组个队？|好啊。","When are you free?|After three.|什么时候有空？|三点后。","Which part do you want?|I can do the slides.|你想做哪部分？|我做幻灯片。","Does that work for you?|Works for me.|这样行吗？|我没问题。","How's your part going?|Almost done.|你那部分咋样了？|快好了。"],
+["约饭","Want to grab lunch?|I'm down.|一起吃午饭？|走啊。","What are you in the mood for?|Anything's fine.|想吃啥？|都行。","How about tacos?|Sounds good.|墨西哥卷怎么样？|不错。","Meet at noon?|See you then.|中午见？|到时见。","Can we do another day?|No problem.|能改天吗？|没问题。"],
+["餐厅","How many?|Just two.|几位？|两位。","Are you ready to order?|Can we have a minute?|可以点了吗？|再等一下。","How is everything?|It's really good.|味道如何？|很好吃。","Want a box?|Yes, please.|要打包盒吗？|要。","One check or two?|Separate, please.|一起付还是分开？|分开。"],
+["天气","Nice day, huh?|Yeah, it's gorgeous.|天气不错吧？|是啊，太好了。","It's freezing out!|I know, right?|外面冻死了！|可不是嘛！","Is it still raining?|Just a little.|还在下雨吗？|一点点。","Do I need a jacket?|Yeah, bring one.|要穿外套吗？|带一件吧。","Can you believe this snow?|It's crazy.|这雪也太大了吧？|太夸张了。"],
+["周末","Any plans this weekend?|Not really.|周末有安排吗？|没啥。","What did you do?|I just stayed in.|你干嘛了？|就宅着。","How was the party?|It was a blast.|派对怎么样？|玩得超开心。","Want to hang out Saturday?|I wish, but I can't.|周六出来玩？|想去但去不了。","Did you sleep in?|Yeah, till eleven.|睡懒觉了？|睡到十一点。"],
+["打电话","Is now a good time?|Yeah, what's up?|现在方便吗？|方便，怎么了？","Can you hear me?|You're breaking up.|听得到吗？|断断续续的。","Can I call you back?|Sure, no rush.|等会儿回你行吗？|行，不急。","Who's this?|It's Amy from class.|哪位？|我是班上的 Amy。","Is that everything?|Yep, that's all.|就这些事吗？|对，没了。"],
+["发消息约见面","Where are you?|On my way.|你在哪？|在路上了。","How long?|Like five minutes.|还要多久？|五分钟左右。","Are you here yet?|Just got here.|到了没？|刚到。","Running late, sorry!|All good.|抱歉要迟到了！|没事。","Can you save me a seat?|You got it.|帮我占个座？|没问题。"],
+["请人帮忙","Can you give me a hand?|Sure thing.|能搭把手吗？|当然。","Mind if I borrow a pen?|Not at all.|借支笔行吗？|拿去吧。","Could you take a picture?|Of course.|能帮拍张照吗？|可以啊。","Can you hold the door?|Yep, got it.|帮扶下门？|好嘞。","Thanks so much!|Don't worry about it.|太感谢了！|小事。"],
+["道歉","Oh, sorry!|You're fine.|哎呀，抱歉！|没事。","Did I wake you?|No, I was up.|吵醒你了？|没，我醒着。","My bad.|No worries.|我的错。|没关系。","Sorry I missed your text.|It's okay.|抱歉没看到消息。|没事。","Are you mad?|No, we're good.|你生气了吗？|没有，没事了。"],
+["夸人","I love your jacket!|Thanks! It's new.|外套真好看！|谢谢，新买的。","You did great.|Aw, thank you.|你表现很棒。|哎呀，谢谢。","Did you get a haircut?|Yeah, yesterday.|剪头发了？|对，昨天。","This food is amazing.|I'm glad you like it.|太好吃了。|喜欢就好。","Your English is really good.|Thanks, I'm working on it.|你英语很好。|谢谢，还在练。"],
+["租房","Is the room still available?|Yes, it is.|房间还在吗？|在的。","How much is rent?|It's twelve hundred a month.|房租多少？|每月 1200。","Are utilities included?|Just water.|包水电吗？|只包水费。","When can I see it?|How about tomorrow?|什么时候看房？|明天行吗？","Do you smoke?|No, I don't.|你抽烟吗？|不抽。"],
+["室友","Is this your milk?|Yeah, help yourself.|这是你的牛奶？|对，随便喝。","Can you take out the trash?|I'll do it now.|能倒下垃圾吗？|马上去。","Mind if a friend comes over?|That's cool.|朋友来行吗？|行啊。","Is the music too loud?|A little, yeah.|音乐太吵吗？|有点。","Are you using the bathroom?|Give me two minutes.|你在用卫生间吗？|等两分钟。"],
+["看病","What brings you in?|I have a sore throat.|哪里不舒服？|嗓子疼。","How long has it been?|About three days.|多久了？|三天左右。","Any fever?|I don't think so.|发烧吗？|应该没有。","Do you have insurance?|Yes, here's my card.|有保险吗？|有，这是卡。","Any questions?|No, I think I'm good.|还有问题吗？|没有了。"],
+["药店","Picking up?|Yes, for Amy Li.|取药吗？|对，Amy Li 的。","Date of birth?|Can I write it down?|出生日期？|我写下来行吗？","Have you taken this before?|No, first time.|以前用过吗？|第一次。","Questions for the pharmacist?|Yes, how do I take it?|要问药剂师吗？|要，怎么服用？","It'll be twenty minutes.|Okay, I'll wait.|要等二十分钟。|好，我等。"],
+["银行","How can I help you?|I'd like to open an account.|办什么业务？|我想开户。","Checking or savings?|Checking, please.|支票还是储蓄账户？|支票账户。","Do you have your ID?|Here you go.|带证件了吗？|给你。","Is there a monthly fee?|Not for students.|有月费吗？|学生免费。","Are you all set?|Yes, thank you.|办好了吗？|好了，谢谢。"],
+["取快递","Did my package come?|Let me check.|我的包裹到了吗？|我查一下。","What's the name?|Amy Li.|什么名字？|Amy Li。","Can you sign here?|Sure.|在这签字？|好。","I'd like to return this.|Do you have the code?|我要退货。|有退货码吗？","Need a label?|Yes, please.|要打标签吗？|要。"],
+["健身房","Are you using this?|I've got one more set.|你还用吗？|还有一组。","Can I work in?|Sure, go ahead.|能轮着用吗？|行。","Can you spot me?|Yeah, I got you.|帮我保护一下？|好，有我呢。","How often do you come?|A few times a week.|多久来一次？|一周几次。","Good workout?|Yeah, I'm beat.|练得爽吗？|爽，累瘫了。"],
+["看电影","Want to catch a movie?|Sure, what's playing?|看电影去？|好啊，有啥片？","Seen it already?|Not yet.|看过了吗？|还没。","Where do you want to sit?|In the middle.|想坐哪？|中间。","Want some popcorn?|I'll split one with you.|要爆米花吗？|咱俩分一桶。","What did you think?|It was okay.|觉得怎么样？|还行吧。"],
+["累和忙","You look tired.|I didn't sleep much.|你看着很累。|没怎么睡。","Busy week?|Super busy.|这周很忙？|忙疯了。","How was your exam?|It was rough.|考得怎样？|好难。","Hanging in there?|Trying to.|还撑得住吗？|尽量吧。","Need a break?|Yeah, big time.|要歇会儿吗？|太需要了。"],
+["告别","I've got to run.|Okay, see you.|我得走了。|好，回见。","Heading out?|Yeah, it's getting late.|要走了？|嗯，不早了。","See you tomorrow?|See you!|明天见？|明天见！","Text me when you get home.|Will do.|到家发消息。|好的。","Take care!|You too.|保重！|你也是。"]
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let start=get('start',null); if(start===null){start=dayNum();set('start',start)}
+let done=get('done',[]);
+const unlocked=()=>Math.min(L.length,Math.max(1,dayNum()-start+1));
+let cur=unlocked()-1;
+const $=id=>document.getElementById(id);
+function say(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+function render(){
+  const [topic,...items]=L[cur];
+  $('title').textContent=`Day ${cur+1} · ${topic}`;
+  $('list').innerHTML='';
+  items.forEach(s=>{
+    const [a,b,az,bz]=s.split('|'), c=document.createElement('div');
+    c.className='card';
+    [['A',a,az],['B',b,bz]].forEach(([who,en,zh])=>{
+      const r=document.createElement('div');r.className='line';
+      const t=document.createElement('div');t.textContent=`${who}: ${en}`;
+      const z=document.createElement('div');z.className='zh';z.textContent=zh;t.append(z);
+      const p=document.createElement('button');p.textContent='🔊';
+      p.onclick=e=>{e.stopPropagation();say(en)};
+      r.append(t,p);c.append(r);
+    });
+    c.onclick=()=>c.classList.toggle('show');
+    $('list').append(c);
+  });
+  $('prev').disabled=cur===0;
+  $('next').disabled=cur>=unlocked()-1;
+  $('done').textContent=done.includes(cur)?'✅ 已打卡':'完成今天练习';
+  $('stat').textContent=`已打卡 ${done.length} / ${L.length} 天`+(dayNum()-start>=L.length?' · 30 天已学完，等待新内容':'');
+}
+$('prev').onclick=()=>{cur--;render()};
+$('next').onclick=()=>{cur++;render()};
+$('done').onclick=()=>{if(!done.includes(cur)){done.push(cur);set('done',done)}render()};
+render();
+</script>
+</body>
+</html>
 
 currentDay = getDay();
 render();
 
-</script>
 
-</body>
-</html>
 
